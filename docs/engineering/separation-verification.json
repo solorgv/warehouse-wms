@@ -1,0 +1,41 @@
+{
+  "app": "wms",
+  "bootstrap": "Separate Python venv and npm installation completed",
+  "checks": "Architecture, Ruff, formatting, import boundaries and own frontend checks passed",
+  "architecture_policy_tests": {
+    "passed": 8,
+    "failures": 0
+  },
+  "frontend_build": "passed",
+  "functional_tests": {
+    "ok": true,
+    "app": "wms",
+    "backend": "sqlite",
+    "suite": "smoke",
+    "discovered": 132,
+    "run": 132,
+    "passed": 94,
+    "skipped": 38,
+    "errors": 0,
+    "failures": 0,
+    "elapsed_seconds": 151.735,
+    "payment_provider_connected": false
+  },
+  "isolated_startup": {
+    "ok": true,
+    "app": "wms",
+    "own_backend_started": true,
+    "fresh_data": true,
+    "frontend_assets": [
+      "/assets/index-rUA9w9aZ.js",
+      "/assets/index-Ckt__JO6.css"
+    ],
+    "other_backend_on_pythonpath": false,
+    "payment_provider_connected": false
+  },
+  "postgresql_for_split_revision": "not executed; skipped copies are not passing results",
+  "docker_build": "configuration prepared; container image not built in this verification",
+  "windows_binary_for_split_revision": "not rebuilt; build tooling preserved",
+  "industrial_acceptance": false,
+  "working_database_or_secret_copied": false
+}

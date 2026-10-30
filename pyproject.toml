@@ -1,0 +1,15 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["outputs", "work", "build", "dist", ".local", ".venv", "node_modules"]
+
+[tool.ruff.lint]
+select = ["F821"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pyright]
+include = ["tools"]
+pythonVersion = "3.12"

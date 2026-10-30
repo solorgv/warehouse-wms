@@ -1,0 +1,20 @@
+{
+  "name": "warehouse-wms",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "build": "node tools/build_wms_web.mjs",
+    "format:check": "node tools/format_frontend.mjs --check",
+    "format": "node tools/format_frontend.mjs",
+    "typecheck": "node tools/build_wms_web.mjs --check-only"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

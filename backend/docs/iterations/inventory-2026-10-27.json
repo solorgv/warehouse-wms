@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-27",
+  "schema_version": 9,
+  "requirements": [
+    "REQ-INV-001",
+    "REQ-INV-002",
+    "REQ-INV-003",
+    "REQ-INV-004",
+    "REQ-INV-005",
+    "REQ-INV-006",
+    "REQ-INV-007",
+    "REQ-INV-009",
+    "REQ-INV-010"
+  ],
+  "implementation_review": "partial; source industrial acceptance remains open",
+  "features": [
+    "owner/warehouse/zone/address scope including empty physical addresses",
+    "selective SKU/lot/serial scope with filtered movement fingerprints",
+    "blocking locks honored by stock, reservations, movement tasks, unknown arrivals and incoming parcels",
+    "control mode rejects changed snapshots including zero-net movements",
+    "durable blind scans, five-round limit, independent recount threshold and result-disclosure exclusions",
+    "explicit scope handover retains scans and fences old counter",
+    "per-round photos hidden from another independent counter, including direct media URLs",
+    "versioned/idempotent scans; reasoned void keeps immutable original evidence",
+    "separate approval; exact intra-scope relocation, virtual missing ledger and recovery without duplicate ownership",
+    "surplus and recovered missing goods held in physical quarantine",
+    "immutable act with all rounds, counted/expected, outcomes, identity at approval and photo hashes"
+  ],
+  "verification": {
+    "change": "scoped blind inventory rounds, locks, independent recount/approval, round photo isolation and recorded missing-property recovery",
+    "sqlite_functional_total": 299,
+    "scope_checks_passed": 3,
+    "postgres_baseline_passed": 298,
+    "postgres_final_affected_passed": 32,
+    "native_executable_smoke": true,
+    "mobile_ui_two_rounds": true,
+    "empty_location_confirmed": true,
+    "photo_blindness_verified": true,
+    "immutable_act": true,
+    "missing_recovery_without_duplicate_receipt": true,
+    "full_quarantine_reset": false,
+    "industrial_acceptance": false
+  },
+  "limitations": [
+    "quarantine_reset of a full inventory remains unfinished",
+    "reserved shortages block correction; automatic order exception/reallocation workflow remains unfinished",
+    "concrete hardware, legal signatures, arbitrary huge scopes, HA/PITR and target-scale operation remain unaccepted"
+  ],
+  "evidence": [
+    "inventory-release-sqlite.txt",
+    "inventory-all-postgres.txt",
+    "inventory-final-postgres.txt",
+    "inventory-final-sqlite.txt",
+    "inventory-ui-result.json",
+    "pg-inventory-runtime-result.json",
+    "inventory-exe-result.json"
+  ]
+}

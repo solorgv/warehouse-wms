@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "isolated_qa_database": true,
+  "receiver_menu": "Поставки",
+  "receiver_started_arrived_supply": true,
+  "lost_ack_after_commit": true,
+  "browser_reloaded_before_retry": true,
+  "start_events": 1,
+  "posted_quantity": "2",
+  "tsd_session": "committed",
+  "plan_only_product_dropdown": true,
+  "outside_plan_scan_rejected_in_ui": true,
+  "planned_and_held_start_absent": true,
+  "real_hardware_tested": false
+}

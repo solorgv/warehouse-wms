@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "backend": "sqlite",
+  "sha256": "3c8d7d1567f89e1dbb8397bf71befaffe8a659add406835073d03024d074638f",
+  "receiver_start": true,
+  "exact_retry_single_event": true,
+  "tsd_received": "2",
+  "stage": "completed",
+  "embedded_files_match": 71,
+  "all_current_backend_files_match": true,
+  "postgresql_new_binary": "not_tested_engine_unavailable",
+  "physical_hardware_tested": false
+}

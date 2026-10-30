@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-26",
+  "scope_preserved": true,
+  "schema_version": 5,
+  "user_steering": [
+    "continue full system implementation",
+    "TSD order and product fields must persist and reach the right destinations",
+    "restore local application"
+  ],
+  "coverage": [
+    {
+      "requirements": [
+        "REQ-ADM-001",
+        "REQ-SEC-001",
+        "REQ-SEC-003",
+        "REQ-SEC-007",
+        "REQ-VID-017"
+      ],
+      "features": [
+        "standard roles preserved",
+        "audited reusable templates and personal overrides; deny wins",
+        "owner and warehouse delegation boundaries",
+        "effective access on each request",
+        "last-manager protection",
+        "task custody hold and explicit reassignment",
+        "independent executor directory"
+      ],
+      "remaining": [
+        "exception expiry windows",
+        "zone-level policies",
+        "MFA/SSO and device binding",
+        "complete industrial acceptance"
+      ],
+      "acceptance_status": "implementation_and_automated_evidence; full_requirement_not_closed"
+    },
+    {
+      "requirements": [
+        "REQ-UI-007",
+        "REQ-RCV-006",
+        "REQ-QC-005",
+        "REQ-VID-007",
+        "REQ-VID-015"
+      ],
+      "features": [
+        "server-persisted online receiving/packing sessions",
+        "versioned idempotent scan mutations",
+        "all five exercised tracking/quantity profiles",
+        "receiving quality/state and instance identity retained",
+        "receipt draft separate from physical stock",
+        "page reload recovery and lost-response safe retry"
+      ],
+      "remaining": [
+        "native Android client",
+        "offline posting",
+        "real device SDK and network acceptance",
+        "multi-place packing and full opening scan resolver"
+      ],
+      "acceptance_status": "implementation_and_automated_evidence; full_requirement_not_closed"
+    },
+    {
+      "requirements": [
+        "REQ-PICK-003",
+        "REQ-PACK-009",
+        "REQ-VID-032"
+      ],
+      "features": [
+        "warehouse invariants reused across TSD and desktop",
+        "scan composition checked before packing",
+        "physical label verification before dispatch",
+        "detailed immutable exchange snapshots with catalogue/customs/actual stock analytics",
+        "field-level customer-read control"
+      ],
+      "remaining": [
+        "all process variants and production acceptance",
+        "separate monetary field policy",
+        "live adapters, acknowledgments and reconciliation"
+      ],
+      "acceptance_status": "implementation_and_automated_evidence; full_requirement_not_closed"
+    }
+  ],
+  "sqlite_functional_passed": 171,
+  "postgresql_functional_passed": 170,
+  "scope_checks_passed": 2,
+  "hardware_validation": false,
+  "external_delivery_proven": false,
+  "full_production_acceptance": false,
+  "evidence": [
+    "access-tsd-ui-result.json",
+    "access-handover-ui-result.json",
+    "access-tsd-guide-result.json",
+    "pg-access-tsd-runtime-result.json",
+    "exe-result.json",
+    "access-tsd-all-sqlite-final.txt",
+    "access-tsd-all-postgres-final.txt",
+    "access-final-rootguard-sqlite.txt",
+    "access-final-rootguard-postgres.txt"
+  ]
+}

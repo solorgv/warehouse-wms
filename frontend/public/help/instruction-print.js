@@ -1,0 +1,1 @@
+const element=document.getElementById('job-barcode');if(element&&window.JsBarcode)window.JsBarcode(element,element.dataset.barcode,{format:'CODE128',height:70,fontSize:15});

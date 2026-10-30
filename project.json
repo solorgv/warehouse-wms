@@ -1,0 +1,12 @@
+{
+  "name": "warehouse-wms",
+  "app": "wms",
+  "package": "app",
+  "backend": "backend",
+  "frontend": "frontend",
+  "static": "build/web",
+  "port": 8768,
+  "source_commit": "efb389e81cf655be7ba36ad12b085411fb4147ec",
+  "counterpart_repository": "https://github.com/solorgv/mesto-marketplace",
+  "payment_runtime": "disabled"
+}

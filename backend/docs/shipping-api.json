@@ -1,0 +1,104 @@
+{
+  "stage": "development",
+  "schema_version": 8,
+  "transaction": "versioned, scoped, idempotent command in existing /api/command",
+  "commands": {
+    "trip.create": [
+      "warehouse_id",
+      "owner_ids",
+      "carrier",
+      "route",
+      "vehicle",
+      "dock",
+      "allow_mixed_owners",
+      "window_start",
+      "window_end"
+    ],
+    "trip.assign": [
+      "id",
+      "version",
+      "order_id"
+    ],
+    "trip.unassign": [
+      "id",
+      "version",
+      "order_id",
+      "reason"
+    ],
+    "pallet.create": [
+      "trip_id",
+      "trip_version",
+      "location_id",
+      "location_barcode",
+      "max_places",
+      "max_weight_g",
+      "tare_weight_g"
+    ],
+    "pallet.add": [
+      "id",
+      "version",
+      "pallet_barcode",
+      "barcode"
+    ],
+    "pallet.close_scan": [
+      "id",
+      "version",
+      "pallet_barcode",
+      "barcode"
+    ],
+    "pallet.close": [
+      "id",
+      "version",
+      "pallet_barcode"
+    ],
+    "pallet.reopen": [
+      "id",
+      "version",
+      "pallet_barcode",
+      "reason"
+    ],
+    "pallet.remove": [
+      "id",
+      "version",
+      "pallet_barcode",
+      "barcode",
+      "reason"
+    ],
+    "pallet.load": [
+      "id",
+      "version",
+      "pallet_barcode",
+      "loading_code"
+    ],
+    "pallet.unload": [
+      "id",
+      "version",
+      "pallet_barcode",
+      "loading_code",
+      "reason"
+    ],
+    "trip.dispatch": [
+      "id",
+      "version",
+      "loading_code",
+      "reason"
+    ]
+  },
+  "reads": [
+    "GET /api/shipping",
+    "GET /api/shipping/trip/{trip_id}",
+    "GET /api/order/{order_id}/shipping",
+    "GET /api/shipping/manifest/{id}",
+    "GET /api/shipping/manifest/{id}/print",
+    "GET /api/shipping/dispatch/{id}",
+    "GET /api/shipping/dispatch/{id}/print"
+  ],
+  "all_commands_require": [
+    "action",
+    "command_id"
+  ],
+  "manual_weight": true,
+  "transport_label": false,
+  "external_delivery_confirmed": false,
+  "industrial_acceptance": false
+}

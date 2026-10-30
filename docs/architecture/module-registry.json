@@ -1,0 +1,121 @@
+[
+  {
+    "app": "wms",
+    "name": "catalog",
+    "path": "backend/app/modules/catalog",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "commerce",
+    "path": "backend/app/modules/commerce",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "containers",
+    "path": "backend/app/modules/containers",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "devices",
+    "path": "backend/app/modules/devices",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "identity",
+    "path": "backend/app/modules/identity",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "inbound",
+    "path": "backend/app/modules/inbound",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "integration",
+    "path": "backend/app/modules/integration",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "inventory",
+    "path": "backend/app/modules/inventory",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "media",
+    "path": "backend/app/modules/media",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "orders",
+    "path": "backend/app/modules/orders",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "packing",
+    "path": "backend/app/modules/packing",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "picking",
+    "path": "backend/app/modules/picking",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "quality",
+    "path": "backend/app/modules/quality",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "returns",
+    "path": "backend/app/modules/returns",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "shipping",
+    "path": "backend/app/modules/shipping",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "storage",
+    "path": "backend/app/modules/storage",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "workforce",
+    "path": "backend/app/modules/workforce",
+    "maintainer_role": "WMS backend",
+    "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  }
+]

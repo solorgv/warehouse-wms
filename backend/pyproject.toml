@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==84.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warehouseos-wms"
+version = "1.1.0"
+requires-python = ">=3.12"
+dependencies = ["Pillow==12.3.0"]
+
+[project.scripts]
+warehouseos-server = "app.interfaces.http.server:main"
+warehouseos-desktop = "app.interfaces.desktop.launcher:main"
+warehouseos-migrate = "app.interfaces.cli.migrate:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+exclude = ["tests*"]

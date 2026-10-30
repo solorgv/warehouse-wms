@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-26",
+  "schema_version": 6,
+  "scope_preserved": true,
+  "coverage": [
+    {
+      "requirements": [
+        "REQ-RCV-001",
+        "REQ-RCV-002",
+        "REQ-RCV-003",
+        "REQ-RCV-006",
+        "REQ-RCV-011",
+        "REQ-RCV-012"
+      ],
+      "implemented": [
+        "versioned inbound plan and party snapshots",
+        "arrival, unloading and receiving stages",
+        "hold/resume and early cancellation guards",
+        "bounded indexed register with client/warehouse scope",
+        "TSD receipt link and quarantine/unknown integration"
+      ],
+      "remaining": [
+        "all document and cargo-place variants",
+        "dock throughput capacity and complete scheduling",
+        "complete industrial acceptance"
+      ],
+      "acceptance_status": "partial implementation with automated evidence; full requirement not closed"
+    },
+    {
+      "requirements": [
+        "REQ-QC-001",
+        "REQ-QC-005"
+      ],
+      "implemented": [
+        "per-receipt QC provenance including shared stock rows",
+        "partial decisions with quantity, quality, fund and reason",
+        "pending QC blocks generic withdrawal and reservation",
+        "completion waits for physical quantities, identification and QC",
+        "actual QC exchange snapshots"
+      ],
+      "remaining": [
+        "all quality protocols and automated expiry tasks",
+        "live state-system verification",
+        "full requirement acceptance"
+      ],
+      "acceptance_status": "partial implementation with automated evidence; full requirement not closed"
+    }
+  ],
+  "sqlite_functional_passed": 203,
+  "scope_checks_passed": 2,
+  "postgresql": {
+    "schema_version": 6,
+    "current_full_regression_completed": false,
+    "inbound_suite_passed_before_final_exchange_enhancement": 29,
+    "final_exchange_enhancement_verified_on": [
+      "SQLite inbound suite",
+      "browser TSD and QC scenario",
+      "packaged EXE"
+    ],
+    "blocker": "Docker Desktop failed before Linux engine startup: inference socket file is locked. Full PostgreSQL regression attempt was stopped; no successful result is claimed.",
+    "previous_full_regression": {
+      "schema_version": 5,
+      "functional_passed": 170,
+      "skipped": 1
+    },
+    "current_demo_generator_on_postgresql_verified": false
+  },
+  "dataset": {
+    "dataset": "demo-receipts-500-20261026",
+    "receipts": 500,
+    "clients": 12,
+    "warehouses": 4,
+    "importers": 24,
+    "suppliers": 24,
+    "sku": 120,
+    "statuses": {
+      "expected": 200,
+      "receiving": 67,
+      "partial": 67,
+      "review": 66,
+      "completed": 50,
+      "canceled": 50
+    },
+    "stages": {
+      "planned": 50,
+      "scheduled": 50,
+      "arrived": 50,
+      "unloading": 50,
+      "receiving": 83,
+      "identification": 17,
+      "quality": 50,
+      "completed": 50,
+      "hold": 50,
+      "canceled": 50
+    },
+    "rerun_idempotent": true,
+    "consistency_errors": []
+  },
+  "full_production_acceptance": false,
+  "external_delivery_proven": false,
+  "hardware_validation": false,
+  "evidence": [
+    "inbound-all-sqlite-tests.txt",
+    "inbound-final-sqlite-tests.txt",
+    "inbound-postgres-tests.txt",
+    "inbound-postgres-status.json",
+    "inbound-ui-result.json",
+    "inbound-guide-result.json",
+    "inbound-500-verified.json",
+    "exe-result.json"
+  ]
+}

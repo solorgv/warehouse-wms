@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-26",
+  "schema_version": 7,
+  "requirements": [
+    "REQ-RCV-007",
+    "REQ-RCV-011",
+    "REQ-RCV-012",
+    "REQ-RCV-013",
+    "REQ-RCV-015",
+    "REQ-RCV-016"
+  ],
+  "acceptance_status": "partial implementation with automated evidence; full requirements remain open",
+  "features": [
+    "request, independent approve/reject and author withdrawal",
+    "snapshot of plan, ledger facts, QC totals, shortage/surplus, catalogue and inbound parties",
+    "indexed physical provenance including converted/reversed unknown goods",
+    "pending review freezes receipt posting and checks scans, unknowns and QC",
+    "completion does not alter stock, movement ledger, charges or original plan",
+    "versioned/idempotent commands; scoped act HTML and JSON with SHA-256",
+    "immutable snapshot fields/history guards for SQLite; PostgreSQL migration 7 prepared"
+  ],
+  "new_permissions": {
+    "receipt.close.request": [
+      "admin",
+      "chief",
+      "operator",
+      "receiver"
+    ],
+    "receipt.close.approve": [
+      "admin",
+      "chief",
+      "owner"
+    ]
+  },
+  "independent_actor_required": true,
+  "full_production_acceptance": false,
+  "electronic_signature": false,
+  "external_delivery_proven": false,
+  "hardware_validation": false,
+  "postgresql_current_regression": false,
+  "sqlite_functional_passed": 223,
+  "scope_checks_passed": 3,
+  "closure_cases_passed": 20,
+  "evidence": [
+    "receipt-closure-all-sqlite.txt",
+    "receipt-closure-tests.txt",
+    "receipt-closure-ui-result.json",
+    "receipt-closure-guide-result.json",
+    "receipt-closure-exe-result.json",
+    "receipt-closure-dataset-result.json"
+  ]
+}

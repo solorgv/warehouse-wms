@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "python_modules": 186,
+  "domain_edges": 58,
+  "registered_modules": 21,
+  "errors": []
+}
+All checks passed!
+241 files already formatted
+Checking formatting...
+All matched files use Prettier code style!
+{"ok": true, "frontend_imports": 138, "errors": []}

@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-26",
+  "schema_version": 8,
+  "requirements": [
+    "REQ-PACK-003",
+    "REQ-PACK-010",
+    "REQ-PACK-011",
+    "REQ-PACK-012",
+    "REQ-PACK-013",
+    "REQ-TOP-008",
+    "REQ-VID-008",
+    "REQ-SHIP-001",
+    "REQ-SHIP-002",
+    "REQ-SHIP-003",
+    "REQ-SHIP-004",
+    "REQ-SHIP-005",
+    "REQ-SHIP-006",
+    "REQ-SHIP-007",
+    "REQ-SHIP-010"
+  ],
+  "implementation_review": "partial; no industrial requirement marked accepted",
+  "features": [
+    "one durable packing custodian; supervisor handover retains draft and fences old owner",
+    "one physical parcel per box with exact stock analytics; per-place barcode, mass, material and scan evidence",
+    "reopen one committed place; invalidate old labels; preserve other boxes and avoid duplicate pack charge",
+    "trip plan, allowed clients, vehicle/dock/window; scanned pallet address and capacity",
+    "exclusive active parcel membership; separate complete close scan set; immutable versioned manifest",
+    "scanned loading/unloading against actual trip code; loading alone does not deduct stock",
+    "physical removal and trip unassignment before cancel/repack/amend",
+    "all places of every order required; one atomic dispatch transaction with immutable act",
+    "order drawer shows pallet/location or vehicle status; scoped mixed-trip access",
+    "outbound order event links act, own places/pallets and manifest hashes without other clients composition"
+  ],
+  "new_permissions": [
+    "pack.reopen",
+    "trip.manage",
+    "pallet.pack",
+    "pallet.reopen",
+    "pallet.load",
+    "trip.dispatch"
+  ],
+  "verification": {
+    "change": "multi-place packing, exclusive custody/handover, outbound pallets/trips, immutable manifests and actual dispatch act",
+    "sqlite_functional_total": 267,
+    "scope_checks_passed": 3,
+    "postgres_baseline_passed": 266,
+    "postgres_final_affected_passed": 20,
+    "native_executable_smoke": true,
+    "multi_place_and_handover_ui": true,
+    "trip_and_pallet_mobile_ui": true,
+    "all_order_places_required": true,
+    "physical_removal_before_cancel": true,
+    "exact_stock_once": true,
+    "external_delivery_confirmed": false,
+    "hardware_accepted": false,
+    "industrial_acceptance": false
+  },
+  "limitations": [
+    "generic warehouse transport-unit nesting/movement remains unfinished",
+    "carrier refusal and controlled partial handover profiles remain unfinished",
+    "external FBO pallet mappings and delivery/acknowledgment remain unfinished",
+    "manual scale input; concrete hardware/print drivers unaccepted",
+    "no native Android/offline or proof of target-scale throughput/HA/PITR",
+    "internal manifests and SHA-256 do not constitute qualified electronic signature"
+  ],
+  "evidence": [
+    "shipping-release-sqlite.txt",
+    "shipping-all-postgres.txt",
+    "shipping-release-postgres.txt",
+    "shipping-final-sqlite.txt",
+    "shipping-ui-result.json",
+    "shipping-read-ui-result.json",
+    "multi-pack-ui-result.json",
+    "multi-pack-handover-postgres.txt",
+    "pg-shipping-runtime-result.json",
+    "shipping-exe-result.json"
+  ]
+}

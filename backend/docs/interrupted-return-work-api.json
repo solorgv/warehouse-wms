@@ -1,0 +1,33 @@
+{
+  "revision": "physical-reconciliation-v1",
+  "schema": 14,
+  "phases": [
+    "in_progress",
+    "reconciling",
+    "reconciliation_review",
+    "reconciled"
+  ],
+  "active_material_reservation_phases": [
+    "in_progress",
+    "reconciling",
+    "reconciliation_review"
+  ],
+  "commands": {
+    "disposition.reconcile.start": "id,version,physical_confirmed=true,reason>=10; executor or qualified supervisor takes physical custody; lease rotates; old destruction permission fenced",
+    "disposition.reconcile.scan": "id,version,lease,hold_id or material_stock_id,barcode,source_barcode,quantity; verify ALL planned goods at original quarantine sources and returned material at original physical sources; historical product code accepted despite later type/name change; every piece separately",
+    "disposition.reconcile.scan.void": "id,version,lease,scan_id,reason; only recovery scans before submission; immutable original facts retained",
+    "disposition.reconcile.submit": "id,version,lease,physical_complete=true,reason>=10,photo_ids added after start,consumed_materials[{stock_id,quantity,reason>=10}]; goods complete; returned+explicitly consumed=originally scanned packaging; snapshot and evidence fixed; no movement",
+    "disposition.reconcile.reject": "id,version,reconciliation_approved=false,reason>=10; independent qualified approver; prior submission/photos remain; executor corrects with a new lease",
+    "disposition.reconcile.approve": "id,version,reconciliation_approved=true,reason>=10; separate permission return.disposition.reconcile plus quality.write and no physical participation; validate evidence/counts then atomic actual material removal only, terminal reconciled, immutable separate act/outbox; goods remain quarantined; no money"
+  },
+  "guards": [
+    "type/unit/tracking/BOM must match shipped snapshot for intake/disposition; canonical equivalent BOM allowed",
+    "sale/repack require active product and expiry>=today+min_days",
+    "agreed material unit must match actual incoming unit before scanning",
+    "scanned materials subtract from availability and cannot be stolen by orders/moves",
+    "blocking inventory excludes disposition claim; active physical work excludes both inventory modes",
+    "missing goods cannot be manufactured by stopping work",
+    "legacy facts remain immutable; historical stock attribution is not fabricated"
+  ],
+  "online_payment_provider": false
+}

@@ -1,0 +1,23 @@
+{
+  "revision": "return-disposition-v1",
+  "schema": 13,
+  "read": [
+    "GET /api/dispositions",
+    "GET /api/dispositions/{id}",
+    "GET /api/dispositions/{id}/act/print"
+  ],
+  "actions": {
+    "disposition.request": "return_id, operation release|repack|dispose, reason, lines[{hold_id,quantity}], location_id for release/repack, materials[{product_id,quantity}] for repack; no movement",
+    "disposition.decide": "id,version,approve bool,reason; actual scoped client identity and return.disposition.approve only; immutable snapshot",
+    "disposition.claim": "approved document, version; qualified executor receives non-expiring custody lease",
+    "disposition.scan": "id,version,lease,hold_id or material_stock_id, source_barcode, barcode, quantity (one per piece), actual lot/expiry; first repack scan requires before_photo_ids",
+    "disposition.scan.void": "id,version,lease,scan_id,reason; raw facts retained; prohibited under current destruction permit",
+    "disposition.target": "id,version,lease,barcode of approved physical destination",
+    "disposition.handover": "id,version,user_id,reason,physical_confirmed=true; qualified active scoped recipient; lease rotates; old permit fenced",
+    "disposition.authorize": "id,version,authorize_destruction=true,reason 10..2000,photo_ids; independent authorized employee, fully scanned composition; immutable permit before destruction",
+    "disposition.finish": "id,version,lease,physical_complete=true,reason 10..2000; repack quality_rechecked=true, fresh after_photo_ids; dispose prior independent permit, physical_destroyed=true, certificate_reference and fresh after_photo_ids; atomic hold release, goods/material movements, immutable act and outbox; no money",
+    "disposition.cancel": "id,version,reason; only before physical start; hold remains"
+  },
+  "cutover": "No fabricated linkage of historical stock; only exact newly posted V2 intake movements receive holds automatically.",
+  "financial_provider_enabled": false
+}

@@ -1,0 +1,11 @@
+{
+  "source_commit": "efb389e81cf655be7ba36ad12b085411fb4147ec",
+  "app": "wms",
+  "all_original_app_files_present": 319,
+  "backend_files_byte_identical_except_resource_locator": 141,
+  "frontend_source_files_byte_identical": 51,
+  "other_backend_absent": true,
+  "requirements": 299,
+  "acceptance_scenarios": 123,
+  "original_requirement_registry_byte_identical": true
+}

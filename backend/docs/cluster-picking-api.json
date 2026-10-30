@@ -1,0 +1,142 @@
+{
+  "revision": "cluster-cart-picking-v1",
+  "schema_version": 15,
+  "read_endpoints": {
+    "GET /api/clusters": "Область прав текущего пользователя; маршруты и тележки",
+    "GET /api/clusters/{id}": "Документ, версия, lease, карманы, задания, исходные снимки, остатки/резервы, следующий физический шаг, сканы, неизменяемые акты, только разрешённые получатели"
+  },
+  "command_endpoint": "POST /api/command",
+  "required_headers": [
+    "Content-Type: application/json",
+    "X-CSRF-Token: session token"
+  ],
+  "mutation_protocol": {
+    "command_id": "Уникальный номер операции, сохранять полный запрос до подтверждённого результата; при потере ответа повторить исходное тело и тот же command_id",
+    "id": "ID документа кластера, кроме cart.register/create",
+    "version": "Текущая версия документа. Подтверждённый точный повтор возвращает прежний результат до проверки новой версии.",
+    "lease": "Сессия физического владения тележкой для операций комплектовщика",
+    "receipt_lease": "Отдельная сессия фактического получения конкретного кармана"
+  },
+  "actions": {
+    "cluster.cart.register": [
+      "warehouse_id",
+      "barcode",
+      "slots[].barcode",
+      "temperature",
+      "max_weight (kg)",
+      "max_volume (m3)"
+    ],
+    "cluster.create": [
+      "cart_id",
+      "order_ids",
+      "mode: by_location|by_order",
+      "zone (optional)"
+    ],
+    "cluster.claim": [
+      "barcode",
+      "physical_confirmed:true"
+    ],
+    "cluster.scan": [
+      "barcode",
+      "physical_empty:true for initial empty check",
+      "quantity for fractional products",
+      "lot and expiry for lot tracking"
+    ],
+    "cluster.pending.return": [
+      "source_barcode",
+      "product_barcode",
+      "physical_confirmed:true",
+      "reason"
+    ],
+    "cluster.shortage": [
+      "source_barcode",
+      "physical_checked:true",
+      "reason"
+    ],
+    "cluster.resume": [],
+    "cluster.reverse.scan": [
+      "barcode",
+      "quantity if fractional"
+    ],
+    "cluster.handover": [
+      "barcode",
+      "user_id",
+      "physical_confirmed:true",
+      "reason",
+      "station_barcode when parked at packing station"
+    ],
+    "cluster.offer": [
+      "cart_barcode",
+      "station_id",
+      "station_barcode",
+      "user_id",
+      "physical_confirmed:true"
+    ],
+    "cluster.receive.start": [
+      "member_id",
+      "slot_barcode",
+      "station_barcode"
+    ],
+    "cluster.receive.scan": [
+      "member_id",
+      "receipt_lease",
+      "barcode",
+      "quantity",
+      "stock_id if ambiguous",
+      "lot and expiry if lot"
+    ],
+    "cluster.receive.void": [
+      "member_id",
+      "receipt_lease",
+      "scan_id",
+      "reason"
+    ],
+    "cluster.receive.complete": [
+      "member_id",
+      "receipt_lease",
+      "slot_barcode",
+      "station_barcode",
+      "physical_complete:true"
+    ],
+    "cluster.processor.handover": [
+      "member_id",
+      "slot_barcode",
+      "station_barcode",
+      "user_id",
+      "reason",
+      "physical_confirmed:true"
+    ],
+    "cluster.slot.empty": [
+      "slot_id",
+      "cart_barcode",
+      "slot_barcode",
+      "physical_empty:true"
+    ],
+    "cluster.close": [
+      "cart_barcode",
+      "physical_empty:true"
+    ]
+  },
+  "invariants": [
+    "One active cart batch; one active order/slot binding",
+    "Source->item->assigned pocket; product scan creates pending but no stock movement",
+    "Exact Decimal reservations are retargeted to separate order pocket stock; source pallet LPN removed",
+    "Every pocket verified empty before picking and after terminal orders",
+    "Historic snapshot unit/type/tracking/BOM and expiry eligibility guarded",
+    "No ordinary task command or direct stock intake can fill protected pockets",
+    "Packing requires physical receiving act and current processor",
+    "Cart stays at packing station with stable pocket stock addresses through shipment",
+    "Cancellation returns only actual deposited goods; in-hand unit must first return to source",
+    "Shortage follows independent inventory and explicit replacement; no automatic loss write-off",
+    "Original scan facts and receipt/close acts remain immutable",
+    "No payment provider or financial execution",
+    "Handover resets source verification, transfers unfinished reverse task leases and rejects goods still in hands",
+    "Every picker and processor handover retains immutable previous/next custody evidence"
+  ],
+  "limitations": [
+    "Online only; actual terminal/printer/scales hardware not selected",
+    "One owner and one warehouse per cart",
+    "Cart is physical buffer through shipment; arbitrary detachable tote lifecycle not implemented",
+    "Industrial and target-load acceptance not performed"
+  ]
+}

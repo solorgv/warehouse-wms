@@ -1,0 +1,2 @@
+body{font:14px/1.6 system-ui,sans-serif;color:#173b3b;margin:40px}main{max-width:900px;margin:auto}table{border-collapse:collapse;width:100%}td,th{padding:12px;border:1px solid #ccdcd4;text-align:left}p{overflow-wrap:anywhere}@media print{body{margin:15mm}}
+td,th{overflow-wrap:anywhere;vertical-align:top}@media(max-width:650px){body{margin:16px}td,th{padding:6px;font-size:12px}h1{font-size:26px}}

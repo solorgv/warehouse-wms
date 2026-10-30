@@ -1,0 +1,64 @@
+name: Quality and functional checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: python -m pip install -r requirements-dev.txt
+      - run: npm ci --ignore-scripts
+      - run: python dev.py checks
+      - run: python dev.py test architecture
+      - run: python dev.py build
+      - run: python tools/testing/standalone_smoke.py
+      - run: python dev.py test wms --report build/reports/wms-sqlite.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports-${{ matrix.os }}
+          path: build/reports/*.json
+          if-no-files-found: warn
+          retention-days: 14
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: warehouse_test
+          POSTGRES_PASSWORD: warehouse_test_ephemeral_ci
+          POSTGRES_DB: warehouse_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      WAREHOUSE_TEST_PG_DSN: postgresql://warehouse_test:warehouse_test_ephemeral_ci@127.0.0.1:5432/warehouse_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python dev.py test wms --backend postgresql --suite inventory --report build/reports/wms-postgresql-inventory.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports-postgresql
+          path: build/reports/*.json
+          retention-days: 14

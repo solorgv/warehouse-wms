@@ -1,0 +1,81 @@
+{
+  "revision": "receipt-closure-v1",
+  "schema_version": 7,
+  "scope": "All reads and mutations check receipt owner/warehouse, current user rights and document version.",
+  "commands": {
+    "receipt.close.request": {
+      "permission": "receipt.close.request + receipt.read",
+      "fields": [
+        "id",
+        "version",
+        "reason (3..1000)",
+        "physical_confirmed=true",
+        "command_id"
+      ],
+      "effect": "freeze computed snapshot; stage closure_review; no stock moves"
+    },
+    "receipt.close.approve": {
+      "permission": "receipt.close.approve + receipt.read",
+      "fields": [
+        "id",
+        "version",
+        "closure_id",
+        "closure_version",
+        "reason",
+        "command_id"
+      ],
+      "effect": "different actor; approved shortage makes receipt completed; quantities unchanged"
+    },
+    "receipt.close.reject": {
+      "permission": "receipt.close.approve + receipt.read",
+      "fields": [
+        "id",
+        "version",
+        "closure_id",
+        "closure_version",
+        "reason",
+        "command_id"
+      ],
+      "effect": "different actor; restore previous receipt status and stage"
+    },
+    "receipt.close.withdraw": {
+      "permission": "receipt.close.request + receipt.read",
+      "fields": [
+        "id",
+        "version",
+        "closure_id",
+        "closure_version",
+        "reason",
+        "command_id"
+      ],
+      "effect": "requester only; restore previous receipt status and stage"
+    }
+  },
+  "reads": [
+    "GET /api/receipt/{id} includes closures",
+    "GET /api/receipt-closure/{id}",
+    "GET /api/receipt-closure/{id}/act",
+    "GET /api/receipt-closure/{id}/snapshot"
+  ],
+  "outbox": [
+    "goods_supply_closure_requested",
+    "goods_supply_closure_decided",
+    "goods_supply_final"
+  ],
+  "errors": [
+    "QC_PENDING",
+    "UNKNOWN_PENDING",
+    "PHYSICAL_SCAN_EXISTS",
+    "RECEIPT_FACT_MISMATCH",
+    "CLOSURE_PENDING",
+    "CLOSURE_ALREADY_DECIDED",
+    "INDEPENDENT_APPROVAL_REQUIRED",
+    "CLOSURE_SNAPSHOT_CHANGED",
+    "ACT_INTEGRITY_FAILED",
+    "CLOSURE_FINAL",
+    "FORBIDDEN_CONTEXT",
+    "VERSION_CONFLICT"
+  ],
+  "delivery_proven": false,
+  "legal_electronic_signature": false
+}

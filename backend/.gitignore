@@ -1,0 +1,9 @@
+data/
+web/node_modules/
+web/tsconfig.tsbuildinfo
+__pycache__/
+*.pyc
+dist/
+build/
+
+.build/

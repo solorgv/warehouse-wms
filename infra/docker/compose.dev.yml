@@ -1,0 +1,21 @@
+{
+  "name": "warehouse-wms-development",
+  "services": {
+    "wms": {
+      "build": {
+        "context": "../..",
+        "dockerfile": "infra/docker/Dockerfile"
+      },
+      "ports": [
+        "127.0.0.1:8788:8080"
+      ],
+      "volumes": [
+        "wms-data:/var/lib/application"
+      ],
+      "restart": "no"
+    }
+  },
+  "volumes": {
+    "wms-data": {}
+  }
+}

@@ -1,0 +1,70 @@
+.guide-role-entry {
+  min-height: 100vh;
+  background: #f1f6f3;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #173b3b;
+}
+.guide-role-entry > section {
+  width: min(680px, 100%);
+  padding: 36px;
+  border: 1px solid #d6e3db;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 70px #173b3b0b;
+}
+.guide-role-entry h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 14px 0 20px;
+}
+.guide-role-entry p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.guide-role-entry dl {
+  background: #edf5f0;
+  border-radius: 10px;
+  padding: 16px;
+}
+.guide-role-entry dl > div {
+  margin: 8px 0;
+}
+.guide-role-entry dt {
+  font-size: 12px;
+  color: #607572;
+}
+.guide-role-entry dd {
+  margin: 3px 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+.guide-role-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 24px 0;
+}
+.guide-role-actions a {
+  color: #087969;
+  text-decoration: underline;
+  font-size: 13px;
+}
+.guide-role-entry small {
+  display: block;
+  line-height: 1.5;
+  color: #607572;
+}
+@media (max-width: 600px) {
+  .guide-role-entry {
+    padding: 14px;
+  }
+  .guide-role-entry > section {
+    padding: 23px;
+  }
+  .guide-role-entry h1 {
+    font-size: 25px;
+  }
+}

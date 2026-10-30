@@ -1,0 +1,10 @@
+outputs/
+work/
+build/
+dist/
+node_modules/
+**/node_modules/
+frontend/public/
+
+.local/
+.venv/

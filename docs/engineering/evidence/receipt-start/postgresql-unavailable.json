@@ -1,0 +1,8 @@
+{
+  "reason": "Docker Linux engine unavailable and PostgreSQL connect timeout",
+  "production_validation": false,
+  "new_cases": 13,
+  "ok": false,
+  "status": "not_executed",
+  "passed": 0
+}

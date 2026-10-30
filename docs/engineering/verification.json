@@ -1,0 +1,77 @@
+{
+  "revision": "receipt-start-v1",
+  "date": "2026-10-28",
+  "schema": 18,
+  "industrial_acceptance": false,
+  "full_product_complete": false,
+  "online_payment": "disabled",
+  "current_iteration": {
+    "sqlite_inbound_group": {
+      "discovered": 294,
+      "passed": 147,
+      "skipped_postgres_copies": 147,
+      "errors": 0,
+      "failures": 0
+    },
+    "new_receipt_start_cases": 13,
+    "postgresql_new_code": {
+      "status": "not_executed",
+      "reason": "Docker engine unavailable and connection timeout"
+    },
+    "architecture_tests_passed": 8,
+    "browser": {
+      "isolated_clone": true,
+      "lost_response_after_commit": true,
+      "reload_then_exact_retry": true,
+      "one_start_event": true,
+      "scanned_tsd_quantity": "2",
+      "outside_plan_scan_rejected": true,
+      "planned_and_held_start_absent": true,
+      "mobile390_no_page_overflow": true
+    },
+    "native": {
+      "ok": true,
+      "backend": "sqlite",
+      "sha256": "3c8d7d1567f89e1dbb8397bf71befaffe8a659add406835073d03024d074638f",
+      "receiver_start": true,
+      "exact_retry_single_event": true,
+      "tsd_received": "2",
+      "stage": "completed",
+      "embedded_files_match": 71,
+      "all_current_backend_files_match": true,
+      "postgresql_new_binary": "not_tested_engine_unavailable",
+      "physical_hardware_tested": false
+    },
+    "live": {
+      "roles_checked": 17,
+      "receipt_documents_unchanged": 584,
+      "original_demo_receipts": 500,
+      "legacy_declarations_unchanged": 2,
+      "marketplace_connected": true,
+      "payment_disabled": true
+    },
+    "evidence_directory": "docs/engineering/evidence/receipt-start",
+    "evidence_sha256": {
+      "architecture-tests.txt": "80a4751722d3f0816bf16f946e8f33fdec517a73a784a5d3819b9f112f0ea2c1",
+      "browser.json": "de4d8288bad59e019fa4ba6780a6b70e28afe7a7100bca4d9aed17d91ebe0de0",
+      "checks.txt": "a8ef9cd92cf28b4289972ec16cd25d7055da35837c3f020818b3c5a13178b043",
+      "live.json": "e2a843b75082b520cecc5d1bada4df8f7ff340067bf05835c3bbb55b1b265b24",
+      "native.json": "7b8bd6af0d1089ca00728255149a6526c15c99a9dfbd9e53df65253437650c52",
+      "postgresql-unavailable.json": "2cc7e24867c54aefc76e989cf5eef21dad856438b237b32852d88b1f627c34a2",
+      "sqlite-regression.txt": "dd5309fc1da2ecffe6e547b478d31b1f1c09ff3c936971b8c0395a1988775c00"
+    }
+  },
+  "previous_architecture_baseline": {
+    "sqlite_full_passed": 616,
+    "postgresql_selected_passed": 70,
+    "marketplace_full_passed": 93,
+    "clean_archive_bootstrap_build_checks": "passed_v3",
+    "native_both_databases": "previous_binary_only"
+  },
+  "limits": {
+    "initial_used_percent": 0,
+    "last_observed_used_percent": 2,
+    "maximum_requested_percent": 30,
+    "counter_scope": "account_shared_window_not_per_project"
+  }
+}

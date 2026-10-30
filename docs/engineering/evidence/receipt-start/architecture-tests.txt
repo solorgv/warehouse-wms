@@ -1,0 +1,13 @@
+test_business_module_cannot_depend_on_http_transport (test_architecture.ArchitectureTests.test_business_module_cannot_depend_on_http_transport) ... ok
+test_current_source_obeys_declared_boundaries (test_architecture.ArchitectureTests.test_current_source_obeys_declared_boundaries) ... ok
+test_direct_database_coupling_between_apps_is_rejected (test_architecture.ArchitectureTests.test_direct_database_coupling_between_apps_is_rejected) ... ok
+test_registry_preserves_all_original_product_requirements (test_architecture.ArchitectureTests.test_registry_preserves_all_original_product_requirements) ... ok
+test_runtime_payment_composition_is_explicitly_disabled (test_architecture.ArchitectureTests.test_runtime_payment_composition_is_explicitly_disabled) ... ok
+test_shared_primitives_cannot_import_transaction_dispatcher (test_architecture.ArchitectureTests.test_shared_primitives_cannot_import_transaction_dispatcher) ... ok
+test_private_working_data_and_dependencies_are_excluded (test_source_handoff.SourceHandoffTests.test_private_working_data_and_dependencies_are_excluded) ... ok
+test_verification_feature_and_requirement_matrix_are_included (test_source_handoff.SourceHandoffTests.test_verification_feature_and_requirement_matrix_are_included) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 12.155s
+
+OK

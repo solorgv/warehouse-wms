@@ -1,0 +1,1564 @@
+{
+  "source_repository": "https://github.com/solorgv/warehouse-platform",
+  "source_commit": "efb389e81cf655be7ba36ad12b085411fb4147ec",
+  "mapping": [
+    {
+      "source": ".dockerignore",
+      "destination": ".dockerignore"
+    },
+    {
+      "source": ".editorconfig",
+      "destination": ".editorconfig"
+    },
+    {
+      "source": ".gitattributes",
+      "destination": ".gitattributes"
+    },
+    {
+      "source": ".github/workflows/quality.yml",
+      "destination": ".github/workflows/quality.yml"
+    },
+    {
+      "source": ".github/workflows/windows-package.yml",
+      "destination": ".github/workflows/windows-package.yml"
+    },
+    {
+      "source": ".gitignore",
+      "destination": ".gitignore"
+    },
+    {
+      "source": ".node-version",
+      "destination": ".node-version"
+    },
+    {
+      "source": ".prettierignore",
+      "destination": ".prettierignore"
+    },
+    {
+      "source": ".prettierrc.json",
+      "destination": ".prettierrc.json"
+    },
+    {
+      "source": ".python-version",
+      "destination": ".python-version"
+    },
+    {
+      "source": "CONTRIBUTING.md",
+      "destination": "CONTRIBUTING.md"
+    },
+    {
+      "source": "SECURITY.md",
+      "destination": "SECURITY.md"
+    },
+    {
+      "source": "apps/wms/.gitignore",
+      "destination": "backend/.gitignore"
+    },
+    {
+      "source": "apps/wms/README.txt",
+      "destination": "backend/README.txt"
+    },
+    {
+      "source": "apps/wms/app/__init__.py",
+      "destination": "backend/app/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/access.py",
+      "destination": "backend/app/access.py"
+    },
+    {
+      "source": "apps/wms/app/application/__init__.py",
+      "destination": "backend/app/application/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/application/export_worker.py",
+      "destination": "backend/app/application/export_worker.py"
+    },
+    {
+      "source": "apps/wms/app/application/extensions.py",
+      "destination": "backend/app/application/extensions.py"
+    },
+    {
+      "source": "apps/wms/app/application/jobs.py",
+      "destination": "backend/app/application/jobs.py"
+    },
+    {
+      "source": "apps/wms/app/application/permissions.py",
+      "destination": "backend/app/application/permissions.py"
+    },
+    {
+      "source": "apps/wms/app/application/service.py",
+      "destination": "backend/app/application/service.py"
+    },
+    {
+      "source": "apps/wms/app/application/services/__init__.py",
+      "destination": "backend/app/application/services/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/application/services/catalog.py",
+      "destination": "backend/app/application/services/catalog.py"
+    },
+    {
+      "source": "apps/wms/app/application/services/documents.py",
+      "destination": "backend/app/application/services/documents.py"
+    },
+    {
+      "source": "apps/wms/app/application/services/fulfillment.py",
+      "destination": "backend/app/application/services/fulfillment.py"
+    },
+    {
+      "source": "apps/wms/app/application/services/identity.py",
+      "destination": "backend/app/application/services/identity.py"
+    },
+    {
+      "source": "apps/wms/app/application/services/queries.py",
+      "destination": "backend/app/application/services/queries.py"
+    },
+    {
+      "source": "apps/wms/app/application/services/stock.py",
+      "destination": "backend/app/application/services/stock.py"
+    },
+    {
+      "source": "apps/wms/app/carrier_handover.py",
+      "destination": "backend/app/carrier_handover.py"
+    },
+    {
+      "source": "apps/wms/app/catalog.py",
+      "destination": "backend/app/catalog.py"
+    },
+    {
+      "source": "apps/wms/app/cluster.py",
+      "destination": "backend/app/cluster.py"
+    },
+    {
+      "source": "apps/wms/app/cluster_pick.py",
+      "destination": "backend/app/cluster_pick.py"
+    },
+    {
+      "source": "apps/wms/app/cluster_receive.py",
+      "destination": "backend/app/cluster_receive.py"
+    },
+    {
+      "source": "apps/wms/app/commerce.py",
+      "destination": "backend/app/commerce.py"
+    },
+    {
+      "source": "apps/wms/app/containers.py",
+      "destination": "backend/app/containers.py"
+    },
+    {
+      "source": "apps/wms/app/db.py",
+      "destination": "backend/app/db.py"
+    },
+    {
+      "source": "apps/wms/app/demo_receipts.py",
+      "destination": "backend/app/demo_receipts.py"
+    },
+    {
+      "source": "apps/wms/app/desktop.py",
+      "destination": "backend/app/desktop.py"
+    },
+    {
+      "source": "apps/wms/app/disposition.py",
+      "destination": "backend/app/disposition.py"
+    },
+    {
+      "source": "apps/wms/app/disposition_recovery.py",
+      "destination": "backend/app/disposition_recovery.py"
+    },
+    {
+      "source": "apps/wms/app/exchange.py",
+      "destination": "backend/app/exchange.py"
+    },
+    {
+      "source": "apps/wms/app/extensions.py",
+      "destination": "backend/app/extensions.py"
+    },
+    {
+      "source": "apps/wms/app/inbound.py",
+      "destination": "backend/app/inbound.py"
+    },
+    {
+      "source": "apps/wms/app/incoming.py",
+      "destination": "backend/app/incoming.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/__init__.py",
+      "destination": "backend/app/infrastructure/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/persistence/__init__.py",
+      "destination": "backend/app/infrastructure/persistence/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/persistence/postgres.py",
+      "destination": "backend/app/infrastructure/persistence/postgres.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/persistence/schemas/__init__.py",
+      "destination": "backend/app/infrastructure/persistence/schemas/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/persistence/schemas/labor.py",
+      "destination": "backend/app/infrastructure/persistence/schemas/labor.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/persistence/schemas/operations.py",
+      "destination": "backend/app/infrastructure/persistence/schemas/operations.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/persistence/schemas/unit_operations.py",
+      "destination": "backend/app/infrastructure/persistence/schemas/unit_operations.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/persistence/schemas/unit_resolution.py",
+      "destination": "backend/app/infrastructure/persistence/schemas/unit_resolution.py"
+    },
+    {
+      "source": "apps/wms/app/infrastructure/persistence/sqlite.py",
+      "destination": "backend/app/infrastructure/persistence/sqlite.py"
+    },
+    {
+      "source": "apps/wms/app/instructions.py",
+      "destination": "backend/app/instructions.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/__init__.py",
+      "destination": "backend/app/interfaces/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/cli/__init__.py",
+      "destination": "backend/app/interfaces/cli/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/cli/demo_receipts.py",
+      "destination": "backend/app/interfaces/cli/demo_receipts.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/cli/migrate.py",
+      "destination": "backend/app/interfaces/cli/migrate.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/cli/seed.py",
+      "destination": "backend/app/interfaces/cli/seed.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/desktop/__init__.py",
+      "destination": "backend/app/interfaces/desktop/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/desktop/launcher.py",
+      "destination": "backend/app/interfaces/desktop/launcher.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/http/__init__.py",
+      "destination": "backend/app/interfaces/http/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/interfaces/http/server.py",
+      "destination": "backend/app/interfaces/http/server.py"
+    },
+    {
+      "source": "apps/wms/app/inventory.py",
+      "destination": "backend/app/inventory.py"
+    },
+    {
+      "source": "apps/wms/app/jobs.py",
+      "destination": "backend/app/jobs.py"
+    },
+    {
+      "source": "apps/wms/app/labor.py",
+      "destination": "backend/app/labor.py"
+    },
+    {
+      "source": "apps/wms/app/legacy_returns.py",
+      "destination": "backend/app/legacy_returns.py"
+    },
+    {
+      "source": "apps/wms/app/media.py",
+      "destination": "backend/app/media.py"
+    },
+    {
+      "source": "apps/wms/app/migrate.py",
+      "destination": "backend/app/migrate.py"
+    },
+    {
+      "source": "apps/wms/app/modules/__init__.py",
+      "destination": "backend/app/modules/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/catalog/__init__.py",
+      "destination": "backend/app/modules/catalog/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/catalog/catalog.py",
+      "destination": "backend/app/modules/catalog/catalog.py"
+    },
+    {
+      "source": "apps/wms/app/modules/catalog/operating_profiles.py",
+      "destination": "backend/app/modules/catalog/operating_profiles.py"
+    },
+    {
+      "source": "apps/wms/app/modules/commerce/__init__.py",
+      "destination": "backend/app/modules/commerce/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/commerce/bridge.py",
+      "destination": "backend/app/modules/commerce/bridge.py"
+    },
+    {
+      "source": "apps/wms/app/modules/containers/__init__.py",
+      "destination": "backend/app/modules/containers/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/containers/capacity.py",
+      "destination": "backend/app/modules/containers/capacity.py"
+    },
+    {
+      "source": "apps/wms/app/modules/containers/containers.py",
+      "destination": "backend/app/modules/containers/containers.py"
+    },
+    {
+      "source": "apps/wms/app/modules/devices/__init__.py",
+      "destination": "backend/app/modules/devices/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/devices/tsd.py",
+      "destination": "backend/app/modules/devices/tsd.py"
+    },
+    {
+      "source": "apps/wms/app/modules/identity/__init__.py",
+      "destination": "backend/app/modules/identity/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/identity/access.py",
+      "destination": "backend/app/modules/identity/access.py"
+    },
+    {
+      "source": "apps/wms/app/modules/identity/presentation.py",
+      "destination": "backend/app/modules/identity/presentation.py"
+    },
+    {
+      "source": "apps/wms/app/modules/identity/roles.py",
+      "destination": "backend/app/modules/identity/roles.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inbound/__init__.py",
+      "destination": "backend/app/modules/inbound/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inbound/closure.py",
+      "destination": "backend/app/modules/inbound/closure.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inbound/incoming.py",
+      "destination": "backend/app/modules/inbound/incoming.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inbound/receiving.py",
+      "destination": "backend/app/modules/inbound/receiving.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inbound/unknown.py",
+      "destination": "backend/app/modules/inbound/unknown.py"
+    },
+    {
+      "source": "apps/wms/app/modules/integration/__init__.py",
+      "destination": "backend/app/modules/integration/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/integration/exchange.py",
+      "destination": "backend/app/modules/integration/exchange.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inventory/__init__.py",
+      "destination": "backend/app/modules/inventory/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inventory/inventory.py",
+      "destination": "backend/app/modules/inventory/inventory.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inventory/unit_inventory.py",
+      "destination": "backend/app/modules/inventory/unit_inventory.py"
+    },
+    {
+      "source": "apps/wms/app/modules/inventory/unit_resolution.py",
+      "destination": "backend/app/modules/inventory/unit_resolution.py"
+    },
+    {
+      "source": "apps/wms/app/modules/media/__init__.py",
+      "destination": "backend/app/modules/media/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/media/media.py",
+      "destination": "backend/app/modules/media/media.py"
+    },
+    {
+      "source": "apps/wms/app/modules/orders/__init__.py",
+      "destination": "backend/app/modules/orders/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/orders/changes.py",
+      "destination": "backend/app/modules/orders/changes.py"
+    },
+    {
+      "source": "apps/wms/app/modules/packing/__init__.py",
+      "destination": "backend/app/modules/packing/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/packing/instructions.py",
+      "destination": "backend/app/modules/packing/instructions.py"
+    },
+    {
+      "source": "apps/wms/app/modules/packing/multi_place.py",
+      "destination": "backend/app/modules/packing/multi_place.py"
+    },
+    {
+      "source": "apps/wms/app/modules/packing/policies.py",
+      "destination": "backend/app/modules/packing/policies.py"
+    },
+    {
+      "source": "apps/wms/app/modules/picking/__init__.py",
+      "destination": "backend/app/modules/picking/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/picking/cluster.py",
+      "destination": "backend/app/modules/picking/cluster.py"
+    },
+    {
+      "source": "apps/wms/app/modules/picking/cluster_pick.py",
+      "destination": "backend/app/modules/picking/cluster_pick.py"
+    },
+    {
+      "source": "apps/wms/app/modules/picking/cluster_receive.py",
+      "destination": "backend/app/modules/picking/cluster_receive.py"
+    },
+    {
+      "source": "apps/wms/app/modules/picking/exceptions.py",
+      "destination": "backend/app/modules/picking/exceptions.py"
+    },
+    {
+      "source": "apps/wms/app/modules/quality/__init__.py",
+      "destination": "backend/app/modules/quality/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/quality/inspections.py",
+      "destination": "backend/app/modules/quality/inspections.py"
+    },
+    {
+      "source": "apps/wms/app/modules/returns/__init__.py",
+      "destination": "backend/app/modules/returns/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/returns/disposition.py",
+      "destination": "backend/app/modules/returns/disposition.py"
+    },
+    {
+      "source": "apps/wms/app/modules/returns/legacy.py",
+      "destination": "backend/app/modules/returns/legacy.py"
+    },
+    {
+      "source": "apps/wms/app/modules/returns/receiving.py",
+      "destination": "backend/app/modules/returns/receiving.py"
+    },
+    {
+      "source": "apps/wms/app/modules/returns/recovery.py",
+      "destination": "backend/app/modules/returns/recovery.py"
+    },
+    {
+      "source": "apps/wms/app/modules/shipping/__init__.py",
+      "destination": "backend/app/modules/shipping/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/shipping/carrier_handover.py",
+      "destination": "backend/app/modules/shipping/carrier_handover.py"
+    },
+    {
+      "source": "apps/wms/app/modules/shipping/shipping.py",
+      "destination": "backend/app/modules/shipping/shipping.py"
+    },
+    {
+      "source": "apps/wms/app/modules/storage/__init__.py",
+      "destination": "backend/app/modules/storage/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/storage/storage.py",
+      "destination": "backend/app/modules/storage/storage.py"
+    },
+    {
+      "source": "apps/wms/app/modules/workforce/__init__.py",
+      "destination": "backend/app/modules/workforce/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/modules/workforce/labor.py",
+      "destination": "backend/app/modules/workforce/labor.py"
+    },
+    {
+      "source": "apps/wms/app/modules/workforce/staff.py",
+      "destination": "backend/app/modules/workforce/staff.py"
+    },
+    {
+      "source": "apps/wms/app/multi_pack.py",
+      "destination": "backend/app/multi_pack.py"
+    },
+    {
+      "source": "apps/wms/app/operating_profiles.py",
+      "destination": "backend/app/operating_profiles.py"
+    },
+    {
+      "source": "apps/wms/app/order_changes.py",
+      "destination": "backend/app/order_changes.py"
+    },
+    {
+      "source": "apps/wms/app/packing_policies.py",
+      "destination": "backend/app/packing_policies.py"
+    },
+    {
+      "source": "apps/wms/app/paths.py",
+      "destination": "backend/app/paths.py"
+    },
+    {
+      "source": "apps/wms/app/pgdb.py",
+      "destination": "backend/app/pgdb.py"
+    },
+    {
+      "source": "apps/wms/app/pick_exceptions.py",
+      "destination": "backend/app/pick_exceptions.py"
+    },
+    {
+      "source": "apps/wms/app/quality_control.py",
+      "destination": "backend/app/quality_control.py"
+    },
+    {
+      "source": "apps/wms/app/receipt_closure.py",
+      "destination": "backend/app/receipt_closure.py"
+    },
+    {
+      "source": "apps/wms/app/returns.py",
+      "destination": "backend/app/returns.py"
+    },
+    {
+      "source": "apps/wms/app/roles.py",
+      "destination": "backend/app/roles.py"
+    },
+    {
+      "source": "apps/wms/app/schema_labor.py",
+      "destination": "backend/app/schema_labor.py"
+    },
+    {
+      "source": "apps/wms/app/schema_operations.py",
+      "destination": "backend/app/schema_operations.py"
+    },
+    {
+      "source": "apps/wms/app/schema_unit_operations.py",
+      "destination": "backend/app/schema_unit_operations.py"
+    },
+    {
+      "source": "apps/wms/app/schema_unit_resolution.py",
+      "destination": "backend/app/schema_unit_resolution.py"
+    },
+    {
+      "source": "apps/wms/app/seed.py",
+      "destination": "backend/app/seed.py"
+    },
+    {
+      "source": "apps/wms/app/server.py",
+      "destination": "backend/app/server.py"
+    },
+    {
+      "source": "apps/wms/app/service.py",
+      "destination": "backend/app/service.py"
+    },
+    {
+      "source": "apps/wms/app/shared/__init__.py",
+      "destination": "backend/app/shared/__init__.py"
+    },
+    {
+      "source": "apps/wms/app/shared/document_permissions.py",
+      "destination": "backend/app/shared/document_permissions.py"
+    },
+    {
+      "source": "apps/wms/app/shared/errors.py",
+      "destination": "backend/app/shared/errors.py"
+    },
+    {
+      "source": "apps/wms/app/shared/primitives.py",
+      "destination": "backend/app/shared/primitives.py"
+    },
+    {
+      "source": "apps/wms/app/shared/validation.py",
+      "destination": "backend/app/shared/validation.py"
+    },
+    {
+      "source": "apps/wms/app/shipping.py",
+      "destination": "backend/app/shipping.py"
+    },
+    {
+      "source": "apps/wms/app/staff.py",
+      "destination": "backend/app/staff.py"
+    },
+    {
+      "source": "apps/wms/app/storage.py",
+      "destination": "backend/app/storage.py"
+    },
+    {
+      "source": "apps/wms/app/tsd.py",
+      "destination": "backend/app/tsd.py"
+    },
+    {
+      "source": "apps/wms/app/unit_capacity.py",
+      "destination": "backend/app/unit_capacity.py"
+    },
+    {
+      "source": "apps/wms/app/unit_inventory.py",
+      "destination": "backend/app/unit_inventory.py"
+    },
+    {
+      "source": "apps/wms/app/unit_resolution.py",
+      "destination": "backend/app/unit_resolution.py"
+    },
+    {
+      "source": "apps/wms/app/unknown.py",
+      "destination": "backend/app/unknown.py"
+    },
+    {
+      "source": "apps/wms/app/worker.py",
+      "destination": "backend/app/worker.py"
+    },
+    {
+      "source": "apps/wms/docs/API_акты_приёмки.json",
+      "destination": "backend/docs/API_акты_приёмки.json"
+    },
+    {
+      "source": "apps/wms/docs/IMPLEMENTATION_STATUS.md",
+      "destination": "backend/docs/IMPLEMENTATION_STATUS.md"
+    },
+    {
+      "source": "apps/wms/docs/VIDEO_FINDINGS.md",
+      "destination": "backend/docs/VIDEO_FINDINGS.md"
+    },
+    {
+      "source": "apps/wms/docs/cluster-picking-api.json",
+      "destination": "backend/docs/cluster-picking-api.json"
+    },
+    {
+      "source": "apps/wms/docs/demo-500/summary.json",
+      "destination": "backend/docs/demo-500/summary.json"
+    },
+    {
+      "source": "apps/wms/docs/demo-500/Поставки_500.csv",
+      "destination": "backend/docs/demo-500/Поставки_500.csv"
+    },
+    {
+      "source": "apps/wms/docs/departments-access-matrix.json",
+      "destination": "backend/docs/departments-access-matrix.json"
+    },
+    {
+      "source": "apps/wms/docs/departments-implementation.json",
+      "destination": "backend/docs/departments-implementation.json"
+    },
+    {
+      "source": "apps/wms/docs/development-checkpoint.json",
+      "destination": "backend/docs/development-checkpoint.json"
+    },
+    {
+      "source": "apps/wms/docs/interrupted-return-work-api.json",
+      "destination": "backend/docs/interrupted-return-work-api.json"
+    },
+    {
+      "source": "apps/wms/docs/iterations/access-tsd-2026-10-26.json",
+      "destination": "backend/docs/iterations/access-tsd-2026-10-26.json"
+    },
+    {
+      "source": "apps/wms/docs/iterations/catalog-storage-2026-10-26.json",
+      "destination": "backend/docs/iterations/catalog-storage-2026-10-26.json"
+    },
+    {
+      "source": "apps/wms/docs/iterations/inbound-500-2026-10-26.json",
+      "destination": "backend/docs/iterations/inbound-500-2026-10-26.json"
+    },
+    {
+      "source": "apps/wms/docs/iterations/inventory-2026-10-27.json",
+      "destination": "backend/docs/iterations/inventory-2026-10-27.json"
+    },
+    {
+      "source": "apps/wms/docs/iterations/receipt-closure-2026-10-26.json",
+      "destination": "backend/docs/iterations/receipt-closure-2026-10-26.json"
+    },
+    {
+      "source": "apps/wms/docs/iterations/roles-verification-2026-10-26.json",
+      "destination": "backend/docs/iterations/roles-verification-2026-10-26.json"
+    },
+    {
+      "source": "apps/wms/docs/iterations/shipping-2026-10-26.json",
+      "destination": "backend/docs/iterations/shipping-2026-10-26.json"
+    },
+    {
+      "source": "apps/wms/docs/legacy-return-intake-api.json",
+      "destination": "backend/docs/legacy-return-intake-api.json"
+    },
+    {
+      "source": "apps/wms/docs/requirements/acceptance-video.json",
+      "destination": "backend/docs/requirements/acceptance-video.json"
+    },
+    {
+      "source": "apps/wms/docs/requirements/development-audit.json",
+      "destination": "backend/docs/requirements/development-audit.json"
+    },
+    {
+      "source": "apps/wms/docs/requirements/requirements.json",
+      "destination": "backend/docs/requirements/requirements.json"
+    },
+    {
+      "source": "apps/wms/docs/requirements/scope-lock.json",
+      "destination": "backend/docs/requirements/scope-lock.json"
+    },
+    {
+      "source": "apps/wms/docs/requirements/video-evidence.json",
+      "destination": "backend/docs/requirements/video-evidence.json"
+    },
+    {
+      "source": "apps/wms/docs/return-disposition-api.json",
+      "destination": "backend/docs/return-disposition-api.json"
+    },
+    {
+      "source": "apps/wms/docs/returns-and-shortages-api.json",
+      "destination": "backend/docs/returns-and-shortages-api.json"
+    },
+    {
+      "source": "apps/wms/docs/shipping-api.json",
+      "destination": "backend/docs/shipping-api.json"
+    },
+    {
+      "source": "apps/wms/docs/testing/quick-walkthrough.json",
+      "destination": "backend/docs/testing/quick-walkthrough.json"
+    },
+    {
+      "source": "apps/wms/docs/testing/scenario-routes.json",
+      "destination": "backend/docs/testing/scenario-routes.json"
+    },
+    {
+      "source": "apps/wms/docs/testing/verification-plan.json",
+      "destination": "backend/docs/testing/verification-plan.json"
+    },
+    {
+      "source": "apps/wms/docs/unit-operations-implementation.json",
+      "destination": "backend/docs/unit-operations-implementation.json"
+    },
+    {
+      "source": "apps/wms/docs/unit-resolution-implementation.json",
+      "destination": "backend/docs/unit-resolution-implementation.json"
+    },
+    {
+      "source": "apps/wms/docs/Аудит_исторических_возвратов.txt",
+      "destination": "backend/docs/Аудит_исторических_возвратов.txt"
+    },
+    {
+      "source": "apps/wms/docs/Возврат_ТСД_по_скану.html",
+      "destination": "backend/docs/Возврат_ТСД_по_скану.html"
+    },
+    {
+      "source": "apps/wms/docs/Возвраты_и_недостачи_куда_нажимать.html",
+      "destination": "backend/docs/Возвраты_и_недостачи_куда_нажимать.html"
+    },
+    {
+      "source": "apps/wms/docs/Завершение_приёмки_с_недостачей.html",
+      "destination": "backend/docs/Завершение_приёмки_с_недостачей.html"
+    },
+    {
+      "source": "apps/wms/docs/Инвентаризация_раунды_и_утверждение.html",
+      "destination": "backend/docs/Инвентаризация_раунды_и_утверждение.html"
+    },
+    {
+      "source": "apps/wms/docs/Как_смотреть_товары.html",
+      "destination": "backend/docs/Как_смотреть_товары.html"
+    },
+    {
+      "source": "apps/wms/docs/Куда_нажимать_быстрый_проход.html",
+      "destination": "backend/docs/Куда_нажимать_быстрый_проход.html"
+    },
+    {
+      "source": "apps/wms/docs/Остановка_и_сверка_возвратов.html",
+      "destination": "backend/docs/Остановка_и_сверка_возвратов.html"
+    },
+    {
+      "source": "apps/wms/docs/Остаток_разработки.html",
+      "destination": "backend/docs/Остаток_разработки.html"
+    },
+    {
+      "source": "apps/wms/docs/Остаток_разработки_по_ТЗ.html",
+      "destination": "backend/docs/Остаток_разработки_по_ТЗ.html"
+    },
+    {
+      "source": "apps/wms/docs/Отбор_на_тележках.html",
+      "destination": "backend/docs/Отбор_на_тележках.html"
+    },
+    {
+      "source": "apps/wms/docs/Полная_проверка_системы.html",
+      "destination": "backend/docs/Полная_проверка_системы.html"
+    },
+    {
+      "source": "apps/wms/docs/Поставки_и_500_примеров.html",
+      "destination": "backend/docs/Поставки_и_500_примеров.html"
+    },
+    {
+      "source": "apps/wms/docs/Права_и_работа_ТСД.html",
+      "destination": "backend/docs/Права_и_работа_ТСД.html"
+    },
+    {
+      "source": "apps/wms/docs/Пустая_возвратная_посылка.html",
+      "destination": "backend/docs/Пустая_возвратная_посылка.html"
+    },
+    {
+      "source": "apps/wms/docs/Работа_по_отделам.html",
+      "destination": "backend/docs/Работа_по_отделам.html"
+    },
+    {
+      "source": "apps/wms/docs/Разбор_недостачи_и_излишка.html",
+      "destination": "backend/docs/Разбор_недостачи_и_излишка.html"
+    },
+    {
+      "source": "apps/wms/docs/Решения_по_возвратам.html",
+      "destination": "backend/docs/Решения_по_возвратам.html"
+    },
+    {
+      "source": "apps/wms/docs/Роли_и_отделы.html",
+      "destination": "backend/docs/Роли_и_отделы.html"
+    },
+    {
+      "source": "apps/wms/docs/Склад_и_маркетплейс_срез_2026-10-27.html",
+      "destination": "backend/docs/Склад_и_маркетплейс_срез_2026-10-27.html"
+    },
+    {
+      "source": "apps/wms/docs/Тара_пересчёт_показатели.html",
+      "destination": "backend/docs/Тара_пересчёт_показатели.html"
+    },
+    {
+      "source": "apps/wms/docs/Упаковка_паллеты_и_рейсы.html",
+      "destination": "backend/docs/Упаковка_паллеты_и_рейсы.html"
+    },
+    {
+      "source": "apps/wms/launch.py",
+      "destination": "backend/launch.py"
+    },
+    {
+      "source": "apps/wms/packaging/README.txt",
+      "destination": "backend/packaging/README.txt"
+    },
+    {
+      "source": "apps/wms/packaging/WarehouseOS.spec",
+      "destination": "backend/packaging/WarehouseOS.spec"
+    },
+    {
+      "source": "apps/wms/packaging/build-windows.ps1",
+      "destination": "backend/packaging/build-windows.ps1"
+    },
+    {
+      "source": "apps/wms/pyproject.toml",
+      "destination": "backend/pyproject.toml"
+    },
+    {
+      "source": "apps/wms/requirements-server.txt",
+      "destination": "backend/requirements-server.txt"
+    },
+    {
+      "source": "apps/wms/requirements.txt",
+      "destination": "backend/requirements.txt"
+    },
+    {
+      "source": "apps/wms/tests/legacy_fixtures.py",
+      "destination": "backend/tests/legacy_fixtures.py"
+    },
+    {
+      "source": "apps/wms/tests/test_access.py",
+      "destination": "backend/tests/test_access.py"
+    },
+    {
+      "source": "apps/wms/tests/test_carrier_handover.py",
+      "destination": "backend/tests/test_carrier_handover.py"
+    },
+    {
+      "source": "apps/wms/tests/test_catalog_storage.py",
+      "destination": "backend/tests/test_catalog_storage.py"
+    },
+    {
+      "source": "apps/wms/tests/test_cluster.py",
+      "destination": "backend/tests/test_cluster.py"
+    },
+    {
+      "source": "apps/wms/tests/test_commerce.py",
+      "destination": "backend/tests/test_commerce.py"
+    },
+    {
+      "source": "apps/wms/tests/test_containers.py",
+      "destination": "backend/tests/test_containers.py"
+    },
+    {
+      "source": "apps/wms/tests/test_demo_receipts.py",
+      "destination": "backend/tests/test_demo_receipts.py"
+    },
+    {
+      "source": "apps/wms/tests/test_department_boundaries.py",
+      "destination": "backend/tests/test_department_boundaries.py"
+    },
+    {
+      "source": "apps/wms/tests/test_disposition.py",
+      "destination": "backend/tests/test_disposition.py"
+    },
+    {
+      "source": "apps/wms/tests/test_inbound.py",
+      "destination": "backend/tests/test_inbound.py"
+    },
+    {
+      "source": "apps/wms/tests/test_instructions.py",
+      "destination": "backend/tests/test_instructions.py"
+    },
+    {
+      "source": "apps/wms/tests/test_inventory.py",
+      "destination": "backend/tests/test_inventory.py"
+    },
+    {
+      "source": "apps/wms/tests/test_jobs.py",
+      "destination": "backend/tests/test_jobs.py"
+    },
+    {
+      "source": "apps/wms/tests/test_labor.py",
+      "destination": "backend/tests/test_labor.py"
+    },
+    {
+      "source": "apps/wms/tests/test_legacy_return_audit.py",
+      "destination": "backend/tests/test_legacy_return_audit.py"
+    },
+    {
+      "source": "apps/wms/tests/test_legacy_returns.py",
+      "destination": "backend/tests/test_legacy_returns.py"
+    },
+    {
+      "source": "apps/wms/tests/test_multi_pack.py",
+      "destination": "backend/tests/test_multi_pack.py"
+    },
+    {
+      "source": "apps/wms/tests/test_packing_policies.py",
+      "destination": "backend/tests/test_packing_policies.py"
+    },
+    {
+      "source": "apps/wms/tests/test_pick_exceptions.py",
+      "destination": "backend/tests/test_pick_exceptions.py"
+    },
+    {
+      "source": "apps/wms/tests/test_postgres.py",
+      "destination": "backend/tests/test_postgres.py"
+    },
+    {
+      "source": "apps/wms/tests/test_quality_control.py",
+      "destination": "backend/tests/test_quality_control.py"
+    },
+    {
+      "source": "apps/wms/tests/test_receipt_closure.py",
+      "destination": "backend/tests/test_receipt_closure.py"
+    },
+    {
+      "source": "apps/wms/tests/test_receipt_start.py",
+      "destination": "backend/tests/test_receipt_start.py"
+    },
+    {
+      "source": "apps/wms/tests/test_reconciliation.py",
+      "destination": "backend/tests/test_reconciliation.py"
+    },
+    {
+      "source": "apps/wms/tests/test_returns_v2.py",
+      "destination": "backend/tests/test_returns_v2.py"
+    },
+    {
+      "source": "apps/wms/tests/test_scope.py",
+      "destination": "backend/tests/test_scope.py"
+    },
+    {
+      "source": "apps/wms/tests/test_shipping.py",
+      "destination": "backend/tests/test_shipping.py"
+    },
+    {
+      "source": "apps/wms/tests/test_staff.py",
+      "destination": "backend/tests/test_staff.py"
+    },
+    {
+      "source": "apps/wms/tests/test_system.py",
+      "destination": "backend/tests/test_system.py"
+    },
+    {
+      "source": "apps/wms/tests/test_tsd.py",
+      "destination": "backend/tests/test_tsd.py"
+    },
+    {
+      "source": "apps/wms/tests/test_unit_capacity.py",
+      "destination": "backend/tests/test_unit_capacity.py"
+    },
+    {
+      "source": "apps/wms/tests/test_unit_inventory.py",
+      "destination": "backend/tests/test_unit_inventory.py"
+    },
+    {
+      "source": "apps/wms/tests/test_unit_resolution.py",
+      "destination": "backend/tests/test_unit_resolution.py"
+    },
+    {
+      "source": "apps/wms/tools/audit_legacy_returns.py",
+      "destination": "backend/tools/audit_legacy_returns.py"
+    },
+    {
+      "source": "apps/wms/web/index.html",
+      "destination": "frontend/index.html"
+    },
+    {
+      "source": "apps/wms/web/package.json",
+      "destination": "frontend/package.json"
+    },
+    {
+      "source": "apps/wms/web/public/help/act.css",
+      "destination": "frontend/public/help/act.css"
+    },
+    {
+      "source": "apps/wms/web/public/help/cluster-desktop.png",
+      "destination": "frontend/public/help/cluster-desktop.png"
+    },
+    {
+      "source": "apps/wms/web/public/help/cluster-mobile.png",
+      "destination": "frontend/public/help/cluster-mobile.png"
+    },
+    {
+      "source": "apps/wms/web/public/help/cluster-picking.html",
+      "destination": "frontend/public/help/cluster-picking.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/departments.html",
+      "destination": "frontend/public/help/departments.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/development-audit.html",
+      "destination": "frontend/public/help/development-audit.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/empty-return.html",
+      "destination": "frontend/public/help/empty-return.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/instruction-print.js",
+      "destination": "frontend/public/help/instruction-print.js"
+    },
+    {
+      "source": "apps/wms/web/public/help/legacy-return-intake.html",
+      "destination": "frontend/public/help/legacy-return-intake.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/project-status.html",
+      "destination": "frontend/public/help/project-status.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/quick-walkthrough.html",
+      "destination": "frontend/public/help/quick-walkthrough.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/remaining-work.html",
+      "destination": "frontend/public/help/remaining-work.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/remaining-work.js",
+      "destination": "frontend/public/help/remaining-work.js"
+    },
+    {
+      "source": "apps/wms/web/public/help/return-scanning.html",
+      "destination": "frontend/public/help/return-scanning.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/returns-and-shortages.html",
+      "destination": "frontend/public/help/returns-and-shortages.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/scenarios/catalog.json",
+      "destination": "frontend/public/help/scenarios/catalog.json"
+    },
+    {
+      "source": "apps/wms/web/public/help/scenarios/guide.css",
+      "destination": "frontend/public/help/scenarios/guide.css"
+    },
+    {
+      "source": "apps/wms/web/public/help/scenarios/guide.js",
+      "destination": "frontend/public/help/scenarios/guide.js"
+    },
+    {
+      "source": "apps/wms/web/public/help/system-walkthrough.html",
+      "destination": "frontend/public/help/system-walkthrough.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/testing/verification-plan.json",
+      "destination": "frontend/public/help/testing/verification-plan.json"
+    },
+    {
+      "source": "apps/wms/web/public/help/unit-operations.html",
+      "destination": "frontend/public/help/unit-operations.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/unit-resolution.html",
+      "destination": "frontend/public/help/unit-resolution.html"
+    },
+    {
+      "source": "apps/wms/web/public/help/verification.html",
+      "destination": "frontend/public/help/verification.html"
+    },
+    {
+      "source": "apps/wms/web/public/vendor/JsBarcode.LICENSE.txt",
+      "destination": "frontend/public/vendor/JsBarcode.LICENSE.txt"
+    },
+    {
+      "source": "apps/wms/web/public/vendor/JsBarcode.all.min.js",
+      "destination": "frontend/public/vendor/JsBarcode.all.min.js"
+    },
+    {
+      "source": "apps/wms/web/src/app/Workbench.tsx",
+      "destination": "frontend/src/app/Workbench.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/app/main.tsx",
+      "destination": "frontend/src/app/main.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/access/AccessManagement.tsx",
+      "destination": "frontend/src/features/access/AccessManagement.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/catalog/Counterparties.tsx",
+      "destination": "frontend/src/features/catalog/Counterparties.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/catalog/OperatingProfiles.tsx",
+      "destination": "frontend/src/features/catalog/OperatingProfiles.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/catalog/ProductDossier.tsx",
+      "destination": "frontend/src/features/catalog/ProductDossier.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/catalog/ProductGovernance.tsx",
+      "destination": "frontend/src/features/catalog/ProductGovernance.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/containers/ContainerWorkspace.tsx",
+      "destination": "frontend/src/features/containers/ContainerWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/containers/UnitCapacityPanel.tsx",
+      "destination": "frontend/src/features/containers/UnitCapacityPanel.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/devices/TsdHandover.tsx",
+      "destination": "frontend/src/features/devices/TsdHandover.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/devices/TsdSessions.tsx",
+      "destination": "frontend/src/features/devices/TsdSessions.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inbound/InboundWorkspace.tsx",
+      "destination": "frontend/src/features/inbound/InboundWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inbound/ReceiptClosure.tsx",
+      "destination": "frontend/src/features/inbound/ReceiptClosure.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inbound/ReceiptDetails.tsx",
+      "destination": "frontend/src/features/inbound/ReceiptDetails.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inbound/ReceiptForm.tsx",
+      "destination": "frontend/src/features/inbound/ReceiptForm.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inbound/ReceiptSerialPool.tsx",
+      "destination": "frontend/src/features/inbound/ReceiptSerialPool.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inbound/UnknownWorkspace.tsx",
+      "destination": "frontend/src/features/inbound/UnknownWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inventory/InventoryWorkspace.tsx",
+      "destination": "frontend/src/features/inventory/InventoryWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inventory/UnitInventoryWorkspace.tsx",
+      "destination": "frontend/src/features/inventory/UnitInventoryWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/inventory/UnitResolutionPanel.tsx",
+      "destination": "frontend/src/features/inventory/UnitResolutionPanel.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/orders/CommerceDetails.tsx",
+      "destination": "frontend/src/features/orders/CommerceDetails.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/orders/OrderContents.tsx",
+      "destination": "frontend/src/features/orders/OrderContents.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/orders/OrderPartialSummary.tsx",
+      "destination": "frontend/src/features/orders/OrderPartialSummary.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/packing/MultiPlacePacking.tsx",
+      "destination": "frontend/src/features/packing/MultiPlacePacking.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/packing/PackingInstructions.tsx",
+      "destination": "frontend/src/features/packing/PackingInstructions.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/packing/PackingPlaces.tsx",
+      "destination": "frontend/src/features/packing/PackingPlaces.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/packing/PackingRulePanel.tsx",
+      "destination": "frontend/src/features/packing/PackingRulePanel.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/picking/ClusterWorkspace.tsx",
+      "destination": "frontend/src/features/picking/ClusterWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/picking/PickIncidents.tsx",
+      "destination": "frontend/src/features/picking/PickIncidents.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/quality/QualityWorkspace.tsx",
+      "destination": "frontend/src/features/quality/QualityWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/reports/ReportExports.tsx",
+      "destination": "frontend/src/features/reports/ReportExports.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/returns/DispositionRecovery.tsx",
+      "destination": "frontend/src/features/returns/DispositionRecovery.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/returns/ReturnDisposition.tsx",
+      "destination": "frontend/src/features/returns/ReturnDisposition.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/returns/ReturnsWorkspace.tsx",
+      "destination": "frontend/src/features/returns/ReturnsWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/shipping/CarrierHandover.tsx",
+      "destination": "frontend/src/features/shipping/CarrierHandover.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/shipping/ShippingWorkspace.tsx",
+      "destination": "frontend/src/features/shipping/ShippingWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/storage/StorageExplorer.tsx",
+      "destination": "frontend/src/features/storage/StorageExplorer.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/verification/VerificationCenter.tsx",
+      "destination": "frontend/src/features/verification/VerificationCenter.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/verification/verificationPlan.ts",
+      "destination": "frontend/src/features/verification/verificationPlan.ts"
+    },
+    {
+      "source": "apps/wms/web/src/features/workforce/LaborNormEditor.tsx",
+      "destination": "frontend/src/features/workforce/LaborNormEditor.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/workforce/StaffPerformance.tsx",
+      "destination": "frontend/src/features/workforce/StaffPerformance.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/features/workforce/StaffWorkspace.tsx",
+      "destination": "frontend/src/features/workforce/StaffWorkspace.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/shared/forms/DocumentFields.tsx",
+      "destination": "frontend/src/shared/forms/DocumentFields.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/shared/hooks/useOperationCommand.ts",
+      "destination": "frontend/src/shared/hooks/useOperationCommand.ts"
+    },
+    {
+      "source": "apps/wms/web/src/shared/lib/model.ts",
+      "destination": "frontend/src/shared/lib/model.ts"
+    },
+    {
+      "source": "apps/wms/web/src/shared/media/MediaGallery.tsx",
+      "destination": "frontend/src/shared/media/MediaGallery.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/shared/navigation/GuideRoleEntry.tsx",
+      "destination": "frontend/src/shared/navigation/GuideRoleEntry.tsx"
+    },
+    {
+      "source": "apps/wms/web/src/shared/navigation/guide-role-entry.css",
+      "destination": "frontend/src/shared/navigation/guide-role-entry.css"
+    },
+    {
+      "source": "apps/wms/web/src/styles/cluster.css",
+      "destination": "frontend/src/styles/cluster.css"
+    },
+    {
+      "source": "apps/wms/web/src/styles/style.css",
+      "destination": "frontend/src/styles/style.css"
+    },
+    {
+      "source": "apps/wms/web/src/styles/workspaces.css",
+      "destination": "frontend/src/styles/workspaces.css"
+    },
+    {
+      "source": "apps/wms/web/tsconfig.json",
+      "destination": "frontend/tsconfig.json"
+    },
+    {
+      "source": "apps/wms/web/vite.config.ts",
+      "destination": "frontend/vite.config.ts"
+    },
+    {
+      "source": "dev.py",
+      "destination": "dev.py"
+    },
+    {
+      "source": "docs/architecture/data-and-transactions.md",
+      "destination": "docs/architecture/data-and-transactions.md"
+    },
+    {
+      "source": "docs/architecture/decisions.md",
+      "destination": "docs/architecture/decisions.md"
+    },
+    {
+      "source": "docs/architecture/dependency-exceptions.json",
+      "destination": "docs/architecture/dependency-exceptions.json"
+    },
+    {
+      "source": "docs/architecture/domain-dependencies.json",
+      "destination": "docs/architecture/domain-dependencies.json"
+    },
+    {
+      "source": "docs/architecture/module-registry.json",
+      "destination": "docs/architecture/module-registry.json"
+    },
+    {
+      "source": "docs/architecture/overview.md",
+      "destination": "docs/architecture/overview.md"
+    },
+    {
+      "source": "docs/engineering/evidence/receipt-start/architecture-tests.txt",
+      "destination": "docs/engineering/evidence/receipt-start/architecture-tests.txt"
+    },
+    {
+      "source": "docs/engineering/evidence/receipt-start/browser.json",
+      "destination": "docs/engineering/evidence/receipt-start/browser.json"
+    },
+    {
+      "source": "docs/engineering/evidence/receipt-start/checks.txt",
+      "destination": "docs/engineering/evidence/receipt-start/checks.txt"
+    },
+    {
+      "source": "docs/engineering/evidence/receipt-start/live.json",
+      "destination": "docs/engineering/evidence/receipt-start/live.json"
+    },
+    {
+      "source": "docs/engineering/evidence/receipt-start/native.json",
+      "destination": "docs/engineering/evidence/receipt-start/native.json"
+    },
+    {
+      "source": "docs/engineering/evidence/receipt-start/postgresql-unavailable.json",
+      "destination": "docs/engineering/evidence/receipt-start/postgresql-unavailable.json"
+    },
+    {
+      "source": "docs/engineering/evidence/receipt-start/sqlite-regression.txt",
+      "destination": "docs/engineering/evidence/receipt-start/sqlite-regression.txt"
+    },
+    {
+      "source": "docs/engineering/index.html",
+      "destination": "docs/engineering/index.html"
+    },
+    {
+      "source": "docs/engineering/onboarding.md",
+      "destination": "docs/engineering/onboarding.md"
+    },
+    {
+      "source": "docs/engineering/operations.md",
+      "destination": "docs/engineering/operations.md"
+    },
+    {
+      "source": "docs/engineering/receipt-start.md",
+      "destination": "docs/engineering/receipt-start.md"
+    },
+    {
+      "source": "docs/engineering/scenario-guide.md",
+      "destination": "docs/engineering/scenario-guide.md"
+    },
+    {
+      "source": "docs/engineering/testing.md",
+      "destination": "docs/engineering/testing.md"
+    },
+    {
+      "source": "docs/engineering/verification.json",
+      "destination": "docs/engineering/verification.json"
+    },
+    {
+      "source": "docs/planning/iterations.json",
+      "destination": "docs/planning/iterations.json"
+    },
+    {
+      "source": "docs/product/README.md",
+      "destination": "docs/product/README.md"
+    },
+    {
+      "source": "docs/product/specifications/Бета_ПРО_BPMN_UseCase_полный_комплект.zip",
+      "destination": "docs/product/specifications/Бета_ПРО_BPMN_UseCase_полный_комплект.zip"
+    },
+    {
+      "source": "docs/product/specifications/Приложение_API_Бета_ПРО.json",
+      "destination": "docs/product/specifications/Приложение_API_Бета_ПРО.json"
+    },
+    {
+      "source": "docs/product/specifications/ТЗ_Бета_ПРО_WMS_1.0.html",
+      "destination": "docs/product/specifications/ТЗ_Бета_ПРО_WMS_1.0.html"
+    },
+    {
+      "source": "docs/product/specifications/ТЗ_Бета_ПРО_WMS_1.0.md",
+      "destination": "docs/product/specifications/ТЗ_Бета_ПРО_WMS_1.0.md"
+    },
+    {
+      "source": "docs/product/video-analysis/index.html",
+      "destination": "docs/product/video-analysis/index.html"
+    },
+    {
+      "source": "docs/product/video-analysis/Манифест.json",
+      "destination": "docs/product/video-analysis/Манифест.json"
+    },
+    {
+      "source": "docs/product/video-analysis/Матрица_требований_полная_1.0.json",
+      "destination": "docs/product/video-analysis/Матрица_требований_полная_1.0.json"
+    },
+    {
+      "source": "docs/product/video-analysis/Новые_сценарии_приёмки.json",
+      "destination": "docs/product/video-analysis/Новые_сценарии_приёмки.json"
+    },
+    {
+      "source": "docs/product/video-analysis/Проверка_сохранения_объёма.json",
+      "destination": "docs/product/video-analysis/Проверка_сохранения_объёма.json"
+    },
+    {
+      "source": "docs/product/video-analysis/Разбор_видео_и_правила_разработки.md",
+      "destination": "docs/product/video-analysis/Разбор_видео_и_правила_разработки.md"
+    },
+    {
+      "source": "docs/product/video-analysis/Расшифровка_звука_ASR.txt",
+      "destination": "docs/product/video-analysis/Расшифровка_звука_ASR.txt"
+    },
+    {
+      "source": "docs/product/video-analysis/Реестр_наблюдений_и_требований.json",
+      "destination": "docs/product/video-analysis/Реестр_наблюдений_и_требований.json"
+    },
+    {
+      "source": "infra/packaging/WarehouseOS.spec",
+      "destination": "infra/packaging/WarehouseOS.spec"
+    },
+    {
+      "source": "package.json",
+      "destination": "package.json"
+    },
+    {
+      "source": "packages/contracts/README.md",
+      "destination": "packages/contracts/README.md"
+    },
+    {
+      "source": "packages/contracts/command-envelope.v1.schema.json",
+      "destination": "packages/contracts/command-envelope.v1.schema.json"
+    },
+    {
+      "source": "packages/contracts/commerce-status.v1.schema.json",
+      "destination": "packages/contracts/commerce-status.v1.schema.json"
+    },
+    {
+      "source": "packages/contracts/receipt-start.v1.schema.json",
+      "destination": "packages/contracts/receipt-start.v1.schema.json"
+    },
+    {
+      "source": "pyproject.toml",
+      "destination": "pyproject.toml"
+    },
+    {
+      "source": "requirements-build.txt",
+      "destination": "requirements-build.txt"
+    },
+    {
+      "source": "tools/__init__.py",
+      "destination": "tools/__init__.py"
+    },
+    {
+      "source": "tools/architecture/check.py",
+      "destination": "tools/architecture/check.py"
+    },
+    {
+      "source": "tools/architecture/check_frontend.py",
+      "destination": "tools/architecture/check_frontend.py"
+    },
+    {
+      "source": "tools/build_marketplace_web.mjs",
+      "destination": "tools/build_marketplace_web.mjs"
+    },
+    {
+      "source": "tools/build_wms_web.mjs",
+      "destination": "tools/build_wms_web.mjs"
+    },
+    {
+      "source": "tools/dev.py",
+      "destination": "tools/dev.py"
+    },
+    {
+      "source": "tools/documentation/build_scenario_guide.py",
+      "destination": "tools/documentation/build_scenario_guide.py"
+    },
+    {
+      "source": "tools/format_frontend.mjs",
+      "destination": "tools/format_frontend.mjs"
+    },
+    {
+      "source": "tools/release/build_windows.py",
+      "destination": "tools/release/build_windows.py"
+    },
+    {
+      "source": "tools/release/package_source.py",
+      "destination": "tools/release/package_source.py"
+    },
+    {
+      "source": "tools/runtime/service_host.py",
+      "destination": "tools/runtime/service_host.py"
+    },
+    {
+      "source": "tools/runtime/start-local.ps1",
+      "destination": "tools/runtime/start-local.ps1"
+    },
+    {
+      "source": "tools/testing/run_suite.py",
+      "destination": "tools/testing/run_suite.py"
+    },
+    {
+      "source": "tools/tests/test_architecture.py",
+      "destination": "tools/tests/test_architecture.py"
+    },
+    {
+      "source": "tools/tests/test_source_handoff.py",
+      "destination": "tools/tests/test_source_handoff.py"
+    }
+  ],
+  "business_logic_preserved": true,
+  "runtime_databases_copied": false
+}

@@ -1,0 +1,39 @@
+{
+  "revision": "1.0",
+  "date": "2026-10-26",
+  "source": {
+    "id": "VIDEO-WMS-20261026",
+    "file": "C:\\Users\\snisi\\OneDrive\\Рабочий стол\\ПОКАЗ_WMS.mp4",
+    "sha256": "71f26300fbd70ace58f99d64c9d63ffac0239700d462d1e142eee7e73ce425e3",
+    "bytes": 828462615,
+    "duration_seconds": 2660.8,
+    "resolution": "1920×1080",
+    "audio": "AAC, stereo 48 kHz; анализ всей дорожки",
+    "visual_review": {
+      "scene_frames": 505,
+      "periodic_frames": 266,
+      "detailed_frames": 42
+    },
+    "limits": [
+      "Запись демонстрирует часть программного комплекса.",
+      "Готовые шаблоны прав, исходный код, конфигурация сервера и восстановление из бэкапа не обследованы.",
+      "Заявления о нагрузке, масштабе и совместимости не являются результатом испытаний.",
+      "ASR содержит ошибки терминов; требования составлены после сопоставления звука и экранов."
+    ],
+    "handling": "Видео и звук обрабатывались локально; модель распознавания загружалась отдельно. Посторонние окна записи не являются инструкциями к разработке."
+  },
+  "counts": {
+    "baseline_requirements": 256,
+    "video_refinements": 40,
+    "user_requirements": 3,
+    "total_requirements": 299,
+    "acceptance_scenarios": 123
+  },
+  "verification": {
+    "all_baseline_requirements_retained": true,
+    "all_baseline_scenarios_retained": true,
+    "all_baseline_screens_retained": true,
+    "source_hash_computed": true,
+    "new_scenarios_executed": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "policy": "Iterations close on scoped evidence; original requirement IDs and industrial acceptance remain separate.",
+  "scope": {"requirements": 299, "acceptance_scenarios": 123, "manual_cases": 65, "roles": 17},
+  "payment_provider": "disabled_by_user",
+  "current": {
+    "id": "receipt-start-v1",
+    "date": "2026-10-28",
+    "goal": "Приёмщик самостоятельно начинает прибывшую поставку и видит только товары её плана на ТСД.",
+    "delivered_scope": ["Пункт меню Поставки", "Узкая команда receipt.start", "Действующие права, смена и пост", "Точный повтор после потери ответа", "Очередь допустимой работы", "ТСД ограничен составом поставки", "Понятные причины недоступности", "Инструкция по реальным ролям"],
+    "evidence": "../engineering/verification.json",
+    "postgresql_gate": "not_executed_engine_unavailable",
+    "industrial_acceptance": false
+  },
+  "next_in_order": [
+    {"id": "requirement-evidence-refresh", "goal": "Обновить пути доказательств и предметно перепроверить остаток всех 299 требований после реорганизации.", "status": "planned"},
+    {"id": "product-supply-navigation", "goal": "Поставки из карточки SKU с планом и фактом, полная область доступа, переход в конкретную поставку.", "status": "planned"},
+    {"id": "storage-capacity-and-putaway", "goal": "Суммарная ёмкость адресов, резерв назначения, стратегии размещения и планировщик пополнения.", "status": "planned"}
+  ]
+}

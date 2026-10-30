@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:warehouse-platform:command-envelope:v1",
+  "title": "Common command envelope; each business command validates its own payload",
+  "type": "object",
+  "required": ["action", "command_id"],
+  "properties": {
+    "action": {"type": "string", "minLength": 1},
+    "command_id": {"type": "string", "minLength": 8, "maxLength": 120}
+  },
+  "additionalProperties": true
+}

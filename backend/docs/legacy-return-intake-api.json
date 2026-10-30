@@ -1,0 +1,42 @@
+{
+  "revision": "legacy-return-physical-intake-fence-v1",
+  "schema_version": 15,
+  "commands": {
+    "return.create": {
+      "compatibility": "Alias for return.register; only expected case, no physical arrival or stock",
+      "permission": "return.request"
+    },
+    "return.post": {
+      "legacy_unregistered_document": "409 LEGACY_RETURN_RECONCILIATION",
+      "registered_case": "Current version + completed physical scans/quality decisions required"
+    },
+    "return.legacy.adopt": {
+      "permission": "return.write",
+      "fields": {
+        "id": "unposted historical return id",
+        "version": "current document version",
+        "reason": "10..2000 characters"
+      },
+      "effects": [
+        "Same document ID/number",
+        "Exact original document snapshot and SHA256 in immutable audit",
+        "Expected case requiring fresh physical arrival",
+        "No stock or money changes"
+      ],
+      "rejects": [
+        "Source order/profile/return limit conflict",
+        "Existing posting event or ANY movement",
+        "Already registered, completed or canceled return",
+        "Wrong tenant/warehouse, stale version"
+      ]
+    }
+  },
+  "read": {
+    "GET /api/returns/{id}": "Adds legacy_history including original document, original body SHA256 and adoption snapshot SHA256"
+  },
+  "ordinary_cancel_for_converted_unverified_parcel": "409 LEGACY_RETURN_PRESENCE_UNVERIFIED",
+  "absence_attestation_workflow": "not implemented; no absence inferred from status or lack of scans",
+  "old_binaries_sharing_current_database": "unsupported; update all runtimes because this fence is implemented in current command server",
+  "payment_provider_connected": false,
+  "industrial_acceptance": false
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Сценарии работы · СкладOS и Место</title>
+    <link rel="stylesheet" href="scenarios/guide.css?v=2-links" />
+    <script type="module" src="scenarios/guide.js?v=2-links"></script>
+  </head>
+  <body>
+    <a class="skip" href="#scenario">Перейти к шагам</a>
+    <header class="topbar">
+      <a class="brand" href="system-walkthrough.html"
+        ><span class="logo">С</span> СкладOS <span class="brand-sub">/ Инструкция</span></a
+      >
+      <nav aria-label="Рабочие вкладки">
+        <a href="/" target="warehouse-work">Открыть WMS ↗</a
+        ><a href="http://127.0.0.1:8770/" target="marketplace-work">Маркетплейс ↗</a
+        ><a href="project-status.html">Что осталось</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Рабочие маршруты · 28 октября 2026</p>
+          <h1 id="page-title">Выберите свой сценарий.</h1>
+          <p class="lead">
+            Куда зайти, какую роль выбрать, что нажать и какой результат проверить.
+          </p>
+        </div>
+        <div class="intro-actions">
+          <button id="print" class="button secondary">Печать сценария</button
+          ><button id="export" class="button secondary">Скачать мои отметки</button>
+        </div>
+      </section>
+      <section class="start-panel" aria-label="С чего начать">
+        <button data-route="full-cycle">
+          <span class="shortcut-icon">01</span
+          ><span
+            ><strong>Весь склад с нуля</strong
+            ><small>Товар → поставка → заказ → отгрузка</small></span
+          ><span>→</span>
+        </button>
+        <button data-route="market-cycle">
+          <span class="shortcut-icon">02</span
+          ><span
+            ><strong>Покупка на маркетплейсе</strong
+            ><small>Два продавца → WMS → доставка</small></span
+          ><span>→</span>
+        </button>
+        <button data-route="goods-receipt">
+          <span class="shortcut-icon">03</span
+          ><span><strong>Товар и его поставка</strong><small>Кто создаёт и как связать</small></span
+          ><span>→</span>
+        </button>
+      </section>
+      <p class="navigation-note">
+        Нажимайте зелёную ссылку «Открыть WMS» или «Открыть маркетплейс» под шагом. Она открывает
+        рабочий раздел; нужный документ выберите по сохранённому номеру. Если для шага нужна другая
+        роль, WMS предложит обычный вход. Кнопки «Сохранить», «Провести» и физические сканы
+        выполняются в самой программе.
+      </p>
+      <details class="prep">
+        <summary>Перед началом: роли, тестовые данные и мои номера документов</summary>
+        <div class="prep-body">
+          <ol>
+            <li>
+              Работайте на учебных данных. Для нового прогона создавайте отдельный товар и
+              документы, например с префиксом «ПРОХОД-28».
+            </li>
+            <li>
+              WMS: профиль справа сверху → «Выйти» → выберите русскую роль → «Войти в систему».
+              Пароль учебной базы подставлен. Маркетплейс: «Войти», учебные аккаунты и пароль — в
+              маршруте покупки.
+            </li>
+            <li>
+              Для физических действий откройте «Моя работа»: проверьте нужный склад, рабочую смену и
+              устройство. Если действие недоступно, проверьте назначение сотрудника и ограничения
+              отдела; не выдавайте всем права администратора.
+            </li>
+            <li>
+              Вкладки одного сайта используют общий сеанс входа: смена роли действует и в соседней
+              вкладке. Для одновременных исполнителей нужны отдельные профили браузера.
+            </li>
+            <li>
+              Галочки в инструкции не проводят документы в WMS. Онлайн-оплата выключена. Итоги
+              технических и промышленных испытаний здесь автоматически не подтверждаются.
+            </li>
+          </ol>
+          <fieldset id="notebook">
+            <legend>Мои документы для этого прогона</legend>
+            <p>
+              Номера сохраняются только в этом браузере. Не записывайте пароли и персональные
+              данные.
+            </p>
+            <div class="notebook-grid">
+              <label
+                >SKU / штрихкод<input data-note="sku" placeholder="ПРОХОД-28 / TEST-28" /></label
+              ><label>Поставка<input data-note="receipt" placeholder="Номер поставки" /></label
+              ><label
+                >Заказ WMS<input
+                  data-note="order"
+                  placeholder="Один или несколько номеров" /></label
+              ><label>Заказ маркетплейса<input data-note="market" placeholder="М-…" /></label
+              ><label>Рейс / паллета<input data-note="trip" placeholder="Номера" /></label
+              ><label>Возврат / RMA<input data-note="return" placeholder="Номер возврата" /></label>
+            </div>
+          </fieldset>
+        </div>
+      </details>
+      <div class="workspace">
+        <aside class="library" aria-label="Выбор сценария">
+          <div class="library-head">
+            <h2>Библиотека сценариев</h2>
+            <label class="search-label" for="search">Найти по названию, кнопке или ID</label
+            ><input
+              id="search"
+              type="search"
+              placeholder="Например: недостача, ТН ВЭД, AT-030"
+              autocomplete="off"
+            />
+            <div id="sources" class="source-tabs" role="group" aria-label="Тип сценариев"></div>
+            <div class="filters">
+              <label
+                >Процесс<select id="category">
+                  <option value="">Все процессы</option>
+                </select></label
+              ><label
+                >Роль<select id="role">
+                  <option value="">Все роли</option>
+                </select></label
+              >
+            </div>
+            <div class="library-meta">
+              <span id="count" role="status" aria-live="polite">Загружаю…</span
+              ><button id="clear-filters" class="text-button">Сбросить фильтры</button>
+            </div>
+          </div>
+          <div id="scenario-list" class="scenario-list"></div>
+        </aside>
+        <article id="scenario" class="scenario" tabindex="-1" aria-label="Выбранный сценарий">
+          <p class="loading">Загружаю маршруты…</p>
+        </article>
+      </div>
+      <footer>
+        <a href="verification.html">Полная программа испытаний</a
+        ><a href="remaining-work.html">Все 299 требований и оставшаяся работа</a
+        ><a href="quick-walkthrough.html">Прежний краткий список</a
+        ><span>Отметки — личный черновик, а не акт приёмки.</span>
+      </footer>
+    </main>
+    <div id="message" class="toast" role="status" aria-live="polite"></div>
+    <noscript
+      ><p>
+        Для выбора сценариев включите JavaScript.
+        <a href="quick-walkthrough.html">Открыть обычную инструкцию</a>.
+      </p></noscript
+    >
+  </body>
+</html>

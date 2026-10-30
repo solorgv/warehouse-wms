@@ -1,0 +1,52 @@
+{
+  "dataset": "demo-receipts-500-20261026",
+  "receipts": 500,
+  "seeded": 500,
+  "clients": 12,
+  "warehouses": 4,
+  "importers": 24,
+  "suppliers": 24,
+  "sku": 120,
+  "units": [
+    "кг",
+    "шт"
+  ],
+  "tracking_profiles": [
+    "bulk",
+    "lot",
+    "marked",
+    "serial"
+  ],
+  "statuses": {
+    "expected": 200,
+    "receiving": 67,
+    "partial": 67,
+    "review": 66,
+    "completed": 50,
+    "canceled": 50
+  },
+  "stages": {
+    "planned": 50,
+    "scheduled": 50,
+    "arrived": 50,
+    "unloading": 50,
+    "receiving": 83,
+    "identification": 17,
+    "quality": 50,
+    "completed": 50,
+    "hold": 50,
+    "canceled": 50
+  },
+  "posted_documents": 183,
+  "consistency_errors": [],
+  "synthetic": true,
+  "config": {
+    "count": 500,
+    "as_of": "2026-10-26",
+    "version": 1
+  },
+  "rerun_idempotent": true,
+  "audit_events_unchanged_on_rerun": true,
+  "pending_qc_backed_by_physical_stock": true,
+  "rerun_seconds": 13.25
+}

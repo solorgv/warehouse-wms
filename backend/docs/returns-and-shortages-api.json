@@ -1,0 +1,70 @@
+{
+  "schema_version": 12,
+  "status": "development",
+  "transport": {
+    "session_cookie": "wos_session",
+    "write_headers": [
+      "Content-Type: application/json",
+      "X-CSRF-Token: session csrf"
+    ],
+    "command_endpoint": "POST /api/command",
+    "command_fields": [
+      "action",
+      "command_id",
+      "id (for existing aggregate)",
+      "version (optimistic concurrency)"
+    ],
+    "retry": "After an unknown response repeat the exact payload and command_id; do not fabricate a new completed scan."
+  },
+  "return_endpoints": [
+    "GET /api/returns",
+    "GET /api/returns/{id}",
+    "GET /api/returns/{id}/assignees",
+    "GET /api/returns/{id}/act",
+    "GET /api/returns/{id}/act/print"
+  ],
+  "return_actions": {
+    "return.register": "Expected parcel only; permission return.request, owner/warehouse scope, source shipped order or unknown-order process. No stock and no money.",
+    "return.link": "Resolve unknown source with actual shipped order and expected lines.",
+    "return.arrive": "Current version, scanned RMA, packaging_state, physical_received=true.",
+    "return.open": "Photographs before opening are mandatory for damaged/opened packaging and become protected evidence.",
+    "return.handover": "New active scoped custodian, reason, physical_confirmed=true.",
+    "return.scan": "Actual barcode/quantity/lot/expiry or shipped serial/full raw mark. product_id may be omitted only for unambiguous recognition within this parcel. Original order snapshot aliases are accepted; incompatible profile or barcode factor changes are blocked. Current custodian/version required.",
+    "return.scan.void": "Original fact retained; reason mandatory.",
+    "return.submit": "physical_complete=true and shortage reason. Zero active scans require empty_parcel_confirmed=true, reason at least 10 characters, and 1–20 selected empty_photo_ids belonging to this document and added after opening (not captured pre-opening packaging photos).",
+    "return.post": "Normal: per-scan quality_decisions and quarantine actual scans only. Empty: quality_decisions={}, empty_parcel_approved=true, reason at least 10 characters and independent reviewer; validate captured evidence, write lines=[] and all expected shortages without calling legacy expected-line fallback. No stock movements, received quantity 0, no money.",
+    "return.cancel": "Expected parcel only, reason. Arrived physical goods cannot disappear through cancellation.",
+    "return.resolve": "Read-only command with id, current version, barcode and optional explicit product_id; return.write and current custodian required. Determines expected product, factor and shipped lot hints. No document-version change, scan or stock movement."
+  },
+  "pick_endpoints": [
+    "GET /api/pick-incidents"
+  ],
+  "pick_actions": {
+    "task.shortage": "task.pick, current assigned task/version/lease, source previously verified, source_barcode rescanned, destination_barcode for confirmed quantity, reason, physical_checked=true. Preserve confirmed goods and freeze remaining source for independent count.",
+    "task.shortage.resolve": "task.assign, current incident version, reason. Completed independently approved count required. Allocate actual eligible stock or remain awaiting_replenishment."
+  },
+  "financial_effects": {
+    "money_refunded": false,
+    "payment_integration_enabled": false
+  },
+  "limits": [
+    "Original legacy return documents remain reachable under their previous workflow.",
+    "Return disposition/repack/disposal and client approval are a separate unfinished process.",
+    "Hardware acceptance, carrier transfer and industrial throughput are not established by this API slice."
+  ],
+  "source_revision": "empty-return-v1",
+  "ui_recovery": {
+    "storage": "one exact pending return command per user and WMS origin on the current device",
+    "browser_restart": true,
+    "same_command_id_and_original_payload": true,
+    "fresh_write_blocked_while_uncertain": true,
+    "read_only_lookup_not_a_physical_scan": true
+  },
+  "buyer_read_model": {
+    "order_line_field": "returnable_quantity",
+    "empty_completed_consumption": "0",
+    "actual_received_consumption": "actual_quantity",
+    "active_request_consumption": "requested quantity",
+    "zero_quantity_button_hidden": true
+  }
+}

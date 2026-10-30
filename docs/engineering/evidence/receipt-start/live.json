@@ -1,0 +1,88 @@
+{
+  "wms": {
+    "ok": true,
+    "version": "1.0.0"
+  },
+  "marketplace": {
+    "ok": true,
+    "payment_mode": "disabled",
+    "warehouse_connected": true
+  },
+  "receipt_documents_unchanged": 584,
+  "legacy_declarations_unchanged": 2,
+  "demo500_unchanged": 500,
+  "ok": true,
+  "roles_checked": 17,
+  "role_checks": [
+    {
+      "role": "admin",
+      "state_accessible": true
+    },
+    {
+      "role": "owner",
+      "state_accessible": true
+    },
+    {
+      "role": "client_operator",
+      "state_accessible": true
+    },
+    {
+      "role": "client_viewer",
+      "state_accessible": true
+    },
+    {
+      "role": "manager",
+      "state_accessible": true
+    },
+    {
+      "role": "operator",
+      "state_accessible": true
+    },
+    {
+      "role": "receiver",
+      "state_accessible": true
+    },
+    {
+      "role": "quality",
+      "state_accessible": true
+    },
+    {
+      "role": "picker",
+      "state_accessible": true
+    },
+    {
+      "role": "packer",
+      "state_accessible": true
+    },
+    {
+      "role": "loader",
+      "state_accessible": true
+    },
+    {
+      "role": "counter",
+      "state_accessible": true
+    },
+    {
+      "role": "chief",
+      "state_accessible": true
+    },
+    {
+      "role": "technologist",
+      "state_accessible": true
+    },
+    {
+      "role": "finance",
+      "state_accessible": true
+    },
+    {
+      "role": "integrator",
+      "state_accessible": true
+    },
+    {
+      "role": "auditor",
+      "state_accessible": true
+    }
+  ],
+  "payment_connected": false,
+  "full_product_complete": false
+}

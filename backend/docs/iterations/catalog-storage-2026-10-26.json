@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-26",
+  "scope_preserved": true,
+  "new_user_requests": [
+    "подробные сведения о товарах в заказе с ТН ВЭД",
+    "фотографии товаров",
+    "зоны хранения → заказы → состав и дополнения"
+  ],
+  "coverage": [
+    {
+      "requirements": [
+        "REQ-MDM-010",
+        "REQ-VID-003",
+        "REQ-VID-013"
+      ],
+      "features": [
+        "typed customs/product profile",
+        "immutable line snapshots",
+        "private photo gallery, thumbnails and documents",
+        "archived order photos retain historical links"
+      ],
+      "remaining": [
+        "full retention policies",
+        "links to individual physical-operation events",
+        "full external regulatory validation"
+      ],
+      "acceptance_status": "implementation_and_automated_evidence; full_requirement_not_closed"
+    },
+    {
+      "requirements": [
+        "REQ-TOP-001",
+        "REQ-TOP-007",
+        "REQ-VID-009"
+      ],
+      "features": [
+        "zone and cell navigation",
+        "actual order-reservation and incoming-parcel links",
+        "ownership scope and blind-counter protection"
+      ],
+      "remaining": [
+        "structured aisle/rack/level topology",
+        "full HU hierarchy",
+        "route optimization"
+      ],
+      "acceptance_status": "implementation_and_automated_evidence; full_requirement_not_closed"
+    },
+    {
+      "requirements": [
+        "REQ-RCV-009",
+        "REQ-RCV-010",
+        "REQ-RCV-011",
+        "REQ-VID-011",
+        "REQ-VID-012"
+      ],
+      "features": [
+        "unknown physical record",
+        "owner/candidate tracking",
+        "photo and SKU proposal",
+        "atomic conversion and correction",
+        "linked receipt finalization guard"
+      ],
+      "remaining": [
+        "unclaimed-goods disposal/return workflows",
+        "cross-unit package/content conversion",
+        "full case-level industrial acceptance"
+      ],
+      "acceptance_status": "implementation_and_automated_evidence; full_requirement_not_closed"
+    }
+  ],
+  "order_amendments": [
+    "new/waiting: versioned edit",
+    "released: warehouse approval",
+    "picked/packed: reverse task, invalidate label, reallocate",
+    "shipped: linked supplemental order"
+  ],
+  "schema_version": 4,
+  "full_production_acceptance": false
+}

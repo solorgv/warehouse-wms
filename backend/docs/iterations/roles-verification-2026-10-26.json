@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-26",
+  "schema_version": 6,
+  "changes": [
+    "17 Russian standard role names on login, profile, user forms and access views",
+    "additive role_name in safe user API representation",
+    "role and permission identifiers remain unchanged",
+    "testing center with 23 phases, 65 detailed cases, full 123 acceptance cases and 299 requirements",
+    "personal per-user/version draft, factual result/evidence, filtering and complete JSON export",
+    "standalone and bundled full HTML testing guide",
+    "accessible labels on generic input/select/textarea fields"
+  ],
+  "scope_preserved": true,
+  "sqlite_functional_passed": 203,
+  "scope_checks_passed": 3,
+  "browser_roles_verified": 17,
+  "full_production_acceptance": false,
+  "hardware_validation": false,
+  "external_delivery_proven": false,
+  "load_validation": false,
+  "postgresql_current_full_regression": false,
+  "evidence": [
+    "roles-verification-all-sqlite.txt",
+    "roles-compatibility-result.json",
+    "roles-verification-ui-result.json",
+    "verification-final-ui-result.json",
+    "roles-verification-exe-result.json"
+  ],
+  "acceptance_cases_not_premarked": true
+}

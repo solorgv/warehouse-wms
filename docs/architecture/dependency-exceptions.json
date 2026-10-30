@@ -1,0 +1,12 @@
+{
+  "app.infrastructure.persistence.postgres -> app.modules.inbound.receiving": {
+    "reason": "Existing SQLite/PostgreSQL startup receipt backfill is retained unchanged. Move to an explicit data migration only with historical-data acceptance.",
+    "owner_role": "WMS persistence",
+    "expires_when": "Legacy receipt backfill is replaced by a versioned migration"
+  },
+  "app.infrastructure.persistence.sqlite -> app.modules.inbound.receiving": {
+    "reason": "Existing SQLite/PostgreSQL startup receipt backfill is retained unchanged. Move to an explicit data migration only with historical-data acceptance.",
+    "owner_role": "WMS persistence",
+    "expires_when": "Legacy receipt backfill is replaced by a versioned migration"
+  }
+}

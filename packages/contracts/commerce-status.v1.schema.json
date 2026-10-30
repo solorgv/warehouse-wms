@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:warehouse-platform:commerce-status:v1",
+  "title": "WMS to Marketplace fulfillment projection",
+  "type": "object",
+  "required": ["id", "number", "status", "version", "shipped_lines", "parcels", "commerce", "returns"],
+  "properties": {
+    "id": {"type": "string"},
+    "number": {"type": "string"},
+    "status": {"type": "string", "description": "Open enum; unknown statuses preserve facts and require mapping review"},
+    "version": {"type": "integer", "minimum": 1},
+    "shipped_lines": {"type": "array", "items": {"type": "object", "required": ["product_id", "quantity"], "properties": {"product_id": {"type": "string"}, "quantity": {"type": "string"}}}},
+    "parcels": {"type": "array"},
+    "commerce": {"type": "object"},
+    "returns": {"type": "array"}
+  },
+  "additionalProperties": true
+}

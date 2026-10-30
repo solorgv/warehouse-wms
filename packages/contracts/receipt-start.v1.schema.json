@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:warehouse-platform:receipt-start:v1",
+  "title": "Start physical receipt of an already arrived supply",
+  "description": "POST /api/command. Requires current receipt.post permission, document scope and active workplace/shift when required. Only arrived/unloading transitions to receiving. Does not create stock. Retry the exact complete request after a lost response.",
+  "type": "object",
+  "required": ["action", "command_id", "id", "version", "reason", "physical_confirmed"],
+  "properties": {
+    "action": { "const": "receipt.start" },
+    "command_id": { "type": "string", "minLength": 8, "maxLength": 120 },
+    "id": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "reason": { "type": "string", "minLength": 3, "maxLength": 1000 },
+    "physical_confirmed": { "const": true }
+  },
+  "additionalProperties": false
+}

@@ -47,37 +47,27 @@ export default function PartialSupply({
         </div>
       )}
       {doc.body.partial_supply && (
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Товар</th>
-                <th>План</th>
-                <th>Передано</th>
-                <th>В текущей части</th>
-                <th>Ещё не обеспечено</th>
-              </tr>
-            </thead>
-            <tbody>
-              {amounts.map((row) => (
-                <tr key={row.product_id}>
-                  <td>{row.name}</td>
-                  <td>
-                    {num(row.planned)} {row.unit}
-                  </td>
-                  <td>
-                    {num(row.shipped)} {row.unit}
-                  </td>
-                  <td>
-                    {num(row.allocated)} {row.unit}
-                  </td>
-                  <td>
-                    {num(row.unprovided)} {row.unit}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="supply-breakdown">
+          {amounts.map((row) => (
+            <article key={row.product_id}>
+              <b>{row.name}</b>
+              <div className="supply-quantities">
+                {[
+                  ['План', row.planned],
+                  ['Передано', row.shipped],
+                  ['В текущей части', row.allocated],
+                  ['Ещё не обеспечено', row.unprovided],
+                ].map(([label, amount]) => (
+                  <div key={String(label)}>
+                    <small>{label}</small>
+                    <strong>
+                      {num(amount)} {row.unit}
+                    </strong>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       )}
       {op.error && <div className="error">{op.error}</div>}

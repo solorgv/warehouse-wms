@@ -1067,3 +1067,28 @@
     width: 100%;
   }
 }
+.supply-breakdown {
+  display: grid;
+  gap: 16px;
+}
+.supply-quantities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.supply-quantities > div {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f3f7f6;
+  min-width: 0;
+}
+.supply-quantities small,
+.supply-quantities strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.supply-quantities strong {
+  margin-top: 6px;
+  font-size: 18px;
+}

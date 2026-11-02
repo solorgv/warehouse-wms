@@ -198,8 +198,13 @@ Object.assign(status, {
 });
 
 Object.assign(status, { discrepancy_hold: 'Остановлен после складского расхождения' });
+Object.assign(status, { planned: 'Запланировано' });
+Object.assign(kind, { putaway: 'Размещение', replenishment: 'Пополнение' });
 
 Object.assign(fieldNames, {
+  service_code: 'Дополнительная услуга',
+  service_name: 'Название услуги',
+  service_unit: 'Единица услуги',
   unit_resolution_act_id: 'Акт разбора складского расхождения',
   unit_resolution_inventory_id: 'Пересчёт, по которому остановлен заказ',
 });

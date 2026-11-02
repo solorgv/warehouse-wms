@@ -559,6 +559,39 @@ class Handler(BaseHTTPRequestHandler):
                     path.rsplit("/", 1)[-1] if path.startswith("/api/tsd/session/") else None,
                 ),
             )
+        if path == "/api/services/catalog":
+            from app.modules.billing.billing import catalog
+
+            return self.send(
+                200,
+                catalog(
+                    self.server.service,
+                    self.user(),
+                    {k: v[0] for k, v in parse_qs(parsed.query).items()},
+                ),
+            )
+        if path == "/api/billing/statement":
+            from app.modules.billing.billing import statement
+
+            return self.send(
+                200,
+                statement(
+                    self.server.service,
+                    self.user(),
+                    {k: v[0] for k, v in parse_qs(parsed.query).items()},
+                ),
+            )
+        if path == "/api/storage/plan-options":
+            from app.modules.storage.planning import preview
+
+            return self.send(
+                200,
+                preview(
+                    self.server.service,
+                    self.user(),
+                    {k: v[0] for k, v in parse_qs(parsed.query).items()},
+                ),
+            )
         if path == "/api/storage":
             from app.modules.storage.storage import browse
 
@@ -741,11 +774,17 @@ class Handler(BaseHTTPRequestHandler):
             # Stream the private result rather than loading the entire export into RAM.
             with file.open("rb") as source:
                 self.send_response(200)
-                self.send_header("Content-Type", "text/csv; charset=utf-8")
+                extension = file.suffix
+                self.send_header(
+                    "Content-Type",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    if extension == ".xlsx"
+                    else "text/csv; charset=utf-8",
+                )
                 self.send_header("Content-Length", str(result["size"]))
                 self.send_header(
                     "Content-Disposition",
-                    'attachment; filename="' + result["table"] + '.csv"',
+                    'attachment; filename="' + result["table"] + extension + '"',
                 )
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.send_header("Cache-Control", "private, no-store")

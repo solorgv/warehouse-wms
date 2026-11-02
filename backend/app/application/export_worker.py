@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse, csv, hashlib, json, logging, os, re, secrets, threading, time
 from pathlib import Path
-from app.infrastructure.persistence.sqlite import Database, one, dumps
+from app.infrastructure.persistence.sqlite import Database, one, dumps, now
 from app.application.jobs import JobQueue, EXPORTS, fresh_user, authorize_export
 from app.application.service import Service
 from app.shared.errors import AppError, need
@@ -36,7 +36,7 @@ class ArtifactStore:
 
     def path(self, name):
         need(
-            isinstance(name, str) and re.fullmatch(r"job_[0-9a-f]{32}-[0-9]+\.csv", name),
+            isinstance(name, str) and re.fullmatch(r"job_[0-9a-f]{32}-[0-9]+\.(csv|xlsx)", name),
             "Некорректный файл результата",
             500,
             "INVALID_ARTIFACT",
@@ -112,9 +112,13 @@ class ExportWorker:
         payload = json.loads(job["payload"])
         table = payload["table"]
         columns = EXPORTS[table][1].split(",")
-        name = job["id"] + "-" + str(job["lease_token"]) + ".csv"
+        format = payload.get("format", "csv")
+        need(format in ("csv", "xlsx"), "Неизвестный формат выгрузки")
+        name = job["id"] + "-" + str(job["lease_token"]) + "." + format
         stage = self.artifacts.stage(name)
         destination = self.artifacts.path(name)
+        converted = None
+        generated_at = now()
         try:
             with (
                 self.db.connect() as c,
@@ -132,6 +136,9 @@ class ExportWorker:
                 if table == "documents":
                     where += " AND kind=?"
                     args.append(payload["document_kind"])
+                if table == "charges" and payload.get("period"):
+                    where += " AND period=?"
+                    args.append(payload["period"])
                 query = (
                     "SELECT "
                     + ",".join(columns)
@@ -185,7 +192,9 @@ class ExportWorker:
                             cells = {k: str(row[k]) if row[k] is not None else "" for k in columns}
                             # Spreadsheet formula injection is blocked even in otherwise valid cells.
                             for key, value in cells.items():
-                                if value.startswith(("=", "+", "-", "@", "\t", "\r", "\n")):
+                                if format == "csv" and value.startswith(
+                                    ("=", "+", "-", "@", "\t", "\r", "\n")
+                                ):
                                     cells[key] = "'" + value
                             writer.writerow(cells)
                             count += 1
@@ -210,6 +219,33 @@ class ExportWorker:
                 output.flush()
                 os.fsync(output.fileno())
             self.queue.heartbeat(job, count)
+            if format == "xlsx":
+                from app.infrastructure.spreadsheets import write_xlsx
+
+                converted = self.artifacts.stage(name)
+                write_xlsx(
+                    stage,
+                    converted,
+                    {
+                        "Реестр": table,
+                        "Владелец": job["owner_id"],
+                        "Склад": job["warehouse_id"],
+                        "Период": payload.get("period", "Все"),
+                        "Время формирования UTC": generated_at,
+                        "Строк данных": count,
+                    },
+                    self.max_bytes,
+                )
+                need(
+                    converted.stat().st_size <= self.max_bytes,
+                    "XLSX превышает лимит файла",
+                    413,
+                    "EXPORT_SIZE_LIMIT",
+                )
+                with converted.open("r+b") as finished:
+                    os.fsync(finished.fileno())
+                stage.unlink()
+                stage = converted
             os.replace(stage, destination)
             required = [
                 p
@@ -224,10 +260,14 @@ class ExportWorker:
                 "size": destination.stat().st_size,
                 "sha256": self.artifacts.digest(destination),
                 "table": table,
+                "format": format,
+                "generated_at": generated_at,
                 "required_permissions": required,
             }
         except BaseException:
             stage.unlink(missing_ok=True)
+            if converted:
+                converted.unlink(missing_ok=True)
             destination.unlink(missing_ok=True)
             raise
 

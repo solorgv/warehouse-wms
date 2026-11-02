@@ -94,6 +94,8 @@ class DocumentServices:
         return prefix + "-" + date.today().strftime("%y%m%d") + "-" + str(value).zfill(12)
 
     def charge(self, c, eid, owner, wh, service, quantity=1):
+        from app.modules.billing.billing import posting_period
+
         t = one(
             c,
             "SELECT * FROM tariffs WHERE service=? AND active=1 AND owner_id IN (?,?) ORDER BY owner_id DESC LIMIT 1",
@@ -114,7 +116,7 @@ class DocumentServices:
                 qty(q),
                 t["rate"],
                 str(amount),
-                date.today().strftime("%Y-%m"),
+                posting_period(c, owner, wh),
                 "open",
             ),
         )

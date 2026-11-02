@@ -1,4 +1,5 @@
 [
+  "wms:billing -> workforce",
   "wms:catalog -> media",
   "wms:catalog -> packing",
   "wms:catalog -> quality",
@@ -54,6 +55,7 @@
   "wms:shipping -> workforce",
   "wms:storage -> identity",
   "wms:storage -> inbound",
+  "wms:storage -> inventory",
   "wms:storage -> workforce",
   "wms:workforce -> identity",
   "wms:workforce -> inventory"

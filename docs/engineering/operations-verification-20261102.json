@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-02",
+  "iteration": "warehouse-operations-commerce-billing",
+  "payment_runtime": "disabled",
+  "payment_provider_connected": false,
+  "industrial_acceptance": false,
+  "requirements_retained": 299,
+  "acceptance_scenarios_retained": 123,
+  "roles_retained": 17,
+  "full_run_precedes_last_targeted_changes": true,
+  "app": "wms",
+  "full_sqlite": {
+    "passed": 645,
+    "skipped_postgresql_copies": 622,
+    "failed": 0,
+    "errors": 0,
+    "report": "build/reports/operations-20261102.json"
+  },
+  "targeted_after_full_run": {
+    "storage_recovery": 9,
+    "billing_xlsx_jobs": 28,
+    "billing_service_picker": 7,
+    "service_snapshot_final": 1,
+    "node_ui": 9,
+    "architecture_handoff": 8
+  },
+  "browser_verified": [
+    "putaway source/product/destination completion",
+    "physical return to source without stock movement, then resumed scanning",
+    "bulk release: one picked, one shortage waiting, zero errors",
+    "saved common search and scope restored",
+    "financial correction and downloaded XLSX negative numeric value",
+    "service selection by human name and request creation",
+    "completed service generated one charge: quantity 2 x recorded rate 30 = 60, source document visible"
+  ],
+  "scope_preserved": {
+    "receipts": 584,
+    "demo_receipts": 500,
+    "manual_guide_checks": 65
+  },
+  "limitations": [
+    "PostgreSQL copies were skipped in this iteration",
+    "No real TSD/printer/scales acceptance",
+    "No load/HA/pilot acceptance",
+    "Partial shipments remain separate from partial stock allocation; shortage orders wait for full stock",
+    "Automatic min/max waves and future target-capacity reservations are still open",
+    "Not all report, pricing-contract and large-catalog seller scenarios are complete"
+  ]
+}

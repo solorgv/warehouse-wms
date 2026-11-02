@@ -74,6 +74,11 @@ import TsdSessions from '../features/devices/TsdSessions';
 import ScanSimulator, { ScannerContext, ScannerMode } from '../features/devices/ScanSimulator';
 import { productCodes } from '../features/devices/scanSimulation';
 import WorkspaceNavigation from '../shared/navigation/WorkspaceNavigation';
+import SavedView from '../shared/navigation/SavedView';
+import OrderBatchRelease from '../features/orders/OrderBatchRelease';
+import StoragePlanning from '../features/storage/StoragePlanning';
+import BillingWorkspace from '../features/billing/BillingWorkspace';
+import ProcessHint from '../shared/navigation/ProcessHint';
 import InboundWorkspace from '../features/inbound/InboundWorkspace';
 import ReceiptDetails from '../features/inbound/ReceiptDetails';
 import ReceiptForm from '../features/inbound/ReceiptForm';
@@ -209,6 +214,7 @@ const desc: Record<string, string> = {
   integrations: 'Очередь обмена и параметры внешних систем',
   settings: 'Справочники и правила складских процессов',
   verification: 'Порядок проверки, роли, требования ТЗ и личный протокол результатов',
+  billing: 'Фактические услуги, ставки, месячная сверка и сохранённая история',
 };
 const btn = (label: string, click: () => void, primary = false, disabled = false) => (
   <button className={primary ? 'button primary' : 'button'} onClick={click} disabled={disabled}>
@@ -823,7 +829,16 @@ function App() {
       render: (r: Row) => (
         <div>
           {r.body.model && <span className="pill">{r.body.model}</span>} {r.body.channel}
-          <small>{r.body.lines?.length || 0} позиций</small>
+          {r.kind === 'service' ? (
+            <>
+              <b>{r.body.service_name || r.body.title || 'Дополнительная услуга'}</b>
+              <small>
+                {num(r.body.quantity || 1)} {r.body.service_unit || 'операций'}
+              </small>
+            </>
+          ) : (
+            <small>{r.body.lines?.length || 0} позиций</small>
+          )}
         </div>
       ),
     },
@@ -1434,81 +1449,45 @@ function App() {
   }
   function renderLocations() {
     return (
-      <StorageExplorer
-        data={data}
-        owner={owner}
-        warehouse={warehouse}
-        request={api}
-        onOrder={(id) => showDoc({ id })}
-        onProduct={(id) => showProduct(id)}
-        onEditLocation={(row) => open('location', row)}
-        onUnknown={() => navigate('unknown')}
-      />
+      <>
+        {can('move.write') && (
+          <StoragePlanning
+            data={data}
+            owner={owner}
+            warehouse={warehouse}
+            request={api}
+            onChanged={load}
+            onTask={async (id) => {
+              const task = data.tasks.find((t: Row) => t.id === id);
+              if (task?.assignee !== data.user.id) await run('task.claim', { id }, false);
+              navigate('tasks');
+              open('scan', { id });
+            }}
+          />
+        )}
+        <StorageExplorer
+          data={data}
+          owner={owner}
+          warehouse={warehouse}
+          request={api}
+          onOrder={(id) => showDoc({ id })}
+          onProduct={(id) => showProduct(id)}
+          onEditLocation={(row) => open('location', row)}
+          onUnknown={() => navigate('unknown')}
+        />
+      </>
     );
   }
   function renderBilling() {
-    const charges = rows('charges');
     return (
-      <>
-        <div className="metrics three">
-          <div className="metric">
-            <span>Начислено всего</span>
-            <strong>{money(charges.reduce((s: number, c: Row) => s + Number(c.amount), 0))}</strong>
-            <small>По доступной области учёта</small>
-          </div>
-          <div className="metric">
-            <span>Открытые начисления</span>
-            <strong>
-              {money(
-                charges
-                  .filter((c: Row) => c.status === 'open')
-                  .reduce((s: number, c: Row) => s + Number(c.amount), 0),
-              )}
-            </strong>
-            <small>Готовы к сверке</small>
-          </div>
-          <div className="metric">
-            <span>Активные тарифы</span>
-            <strong>{rows('tariffs').filter((t: Row) => t.active).length}</strong>
-            <small>Применяются к фактическим операциям</small>
-          </div>
-        </div>
-        <div className="toolbar">
-          <h3>Начисления</h3>
-          {can('billing.close') && btn('Закрыть период', () => open('billing_close'))}
-          {can('billing.write') && btn('Корректировка', () => open('adjustment'))}
-        </div>
-        {table(
-          [
-            {
-              label: 'Операция',
-              render: (c: Row) => (
-                <b>
-                  {rows('tariffs').find((t: Row) => t.service === c.service)?.name || c.service}
-                </b>
-              ),
-            },
-            { label: 'Владелец', render: (c: Row) => ownerName(c.owner_id) },
-            { label: 'Количество', render: (c: Row) => num(c.quantity) },
-            { label: 'Ставка', render: (c: Row) => money(c.rate) },
-            { label: 'Сумма', render: (c: Row) => <b>{money(c.amount)}</b> },
-            { label: 'Период', render: (c: Row) => c.period },
-            { label: 'Статус', render: (c: Row) => <Badge value={c.status} /> },
-          ],
-          charges.filter(eligible),
-        )}
-        <h3 className="section-heading">Тарифы</h3>
-        {table(
-          [
-            { label: 'Услуга', render: (t: Row) => <b>{t.name}</b> },
-            { label: 'Код', render: (t: Row) => t.service },
-            { label: 'Ставка', render: (t: Row) => money(t.rate) + ' / ' + t.unit },
-            { label: 'Область', render: (t: Row) => ownerName(t.owner_id) },
-          ],
-          rows('tariffs'),
-          (t) => can('billing.write') && open('tariff', t),
-        )}
-      </>
+      <BillingWorkspace
+        data={data}
+        owner={owner}
+        warehouse={warehouse}
+        search={search}
+        request={api}
+        open={open}
+      />
     );
   }
   function renderReports() {
@@ -1826,7 +1805,22 @@ function App() {
       case 'kits':
         return renderProducts();
       case 'orders':
-        return listDocs('order');
+        return (
+          <>
+            {can('order.reserve') && (
+              <OrderBatchRelease
+                key={data.user.id + ':' + owner + ':' + warehouse + ':' + search + ':' + filter}
+                data={data}
+                orders={orderDocs
+                  .filter(eligible)
+                  .filter((o: Row) => filter === 'all' || o.status === filter)}
+                request={api}
+                onChanged={load}
+              />
+            )}
+            {listDocs('order')}
+          </>
+        );
       case 'receipts':
         return (
           <InboundWorkspace
@@ -2327,7 +2321,15 @@ function App() {
             .map(([k, v]) => (
               <div className="detail-item" key={k}>
                 <dt>{fieldNames[k] || k}</dt>
-                <dd>{fmt(k, v)}</dd>
+                <dd>
+                  {k === 'service_code'
+                    ? body.service_name ||
+                      data.tariffs?.find(
+                        (t: Row) => t.service === v && (!t.owner_id || t.owner_id === r.owner_id),
+                      )?.name ||
+                      v
+                    : fmt(k, v)}
+                </dd>
               </div>
             ))}
         </div>
@@ -2529,8 +2531,33 @@ function App() {
                   <button className="icon-button" aria-label="Обновить данные" onClick={load}>
                     <RefreshCw size={17} />
                   </button>
+                  <SavedView
+                    key={data.user.id + ':' + page}
+                    userId={data.user.id}
+                    page={page}
+                    value={{ owner, warehouse, search, filter }}
+                    apply={(saved) => {
+                      setOwner(
+                        data.owners.some((o: Row) => o.id === saved.owner) ? saved.owner : '',
+                      );
+                      setWarehouse(
+                        data.warehouses.some((w: Row) => w.id === saved.warehouse)
+                          ? saved.warehouse
+                          : '',
+                      );
+                      setSearch(typeof saved.search === 'string' ? saved.search.slice(0, 200) : '');
+                      setFilter(
+                        ['all', 'mine', 'held', 'completed', ...Object.keys(status)].includes(
+                          saved.filter,
+                        )
+                          ? saved.filter
+                          : 'all',
+                      );
+                    }}
+                  />
                 </div>
               )}
+            <ProcessHint key={data.user.id + ':' + page} page={page} data={data} />
             {error && <div className="error">{error}</div>}
             {renderPage()}
             <footer>
@@ -2638,12 +2665,37 @@ function FormDialog({
   run: (a: string, d?: Row, c?: boolean) => Promise<Row>;
   logout: () => Promise<void>;
 }) {
+  const simulatedScanner = React.useContext(ScannerContext);
   const type = modal.type;
   const [v, setV] = useState<Row>({ ...modal.initial }),
     [error, setError] = useState(''),
     [scan, setScan] = useState(''),
     [fieldSchema, setFieldSchema] = useState<Row | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const [serviceChoices, setServiceChoices] = useState<Row[]>([]);
+  useEffect(() => {
+    if (type !== 'service' || !v.owner_id) return;
+    let live = true;
+    setServiceChoices([]);
+    api('services/catalog?owner_id=' + encodeURIComponent(v.owner_id))
+      .then((r) => {
+        if (live) {
+          setServiceChoices(r.items);
+          setV((old: Row) => ({
+            ...old,
+            service_code: r.items.some((x: Row) => x.service === old.service_code)
+              ? old.service_code
+              : '',
+          }));
+        }
+      })
+      .catch((e) => {
+        if (live) setError(e.message);
+      });
+    return () => {
+      live = false;
+    };
+  }, [type, v.owner_id]);
   const change = (k: string, x: any) => setV((p: Row) => ({ ...p, [k]: x }));
   const can = (p: string) => data.permissions.includes(p);
   const owners = data.owners.map((o: Row) => [o.id, o.name]),
@@ -2680,7 +2732,7 @@ function FormDialog({
     location: { kind: 'storage', temperature: 'ambient', blocked: 0 },
     order: { model: 'FBS' },
     user: { role: 'client_viewer', active: 1, owners: [], warehouses: [] },
-    tariff: { service: 'receipt', unit: 'единица', owner_id: '' },
+    tariff: { service: 'receipt', unit: 'единица', owner_id: '', active: 1 },
     pack: { boxes: 1, material: 'Короб', scans: [] },
     quality: { quality: 'defective', state: 'quarantine' },
     connector: { kind: 'API', environment: 'test' },
@@ -2895,18 +2947,30 @@ function FormDialog({
         'При смене исполнителя активного задания или после отзыва прав укажите основание и подтвердите фактическую передачу товара.',
       ),
     ],
-    service: [...context, F('title'), F('description', 'textarea'), F('quantity', 'number')],
+    service: [
+      ...context,
+      F('title'),
+      F(
+        'service_code',
+        'select',
+        serviceChoices.map((row: Row) => [row.service, row.name + ' · ' + row.unit]),
+        true,
+      ),
+      F('description', 'textarea'),
+      F('quantity', 'number'),
+    ],
     claim: [...context, F('title'), F('description', 'textarea')],
     finish: [F('resolution', 'textarea')],
     tariff: [
       F('owner_id', 'select', [['', 'Общий тариф'], ...owners], false),
-      F('service', 'select', ['receipt', 'pick', 'pack', 'ship', 'return', 'service']),
+      F('service'),
       F('name'),
       F('rate', 'number'),
       F('unit'),
+      F('active', 'checkbox'),
     ],
-    adjustment: [...context, F('amount', 'number'), F('reason')],
-    billing_close: [F('period', 'month')],
+    adjustment: [...context, F('period', 'month'), F('amount', 'number'), F('reason')],
+    billing_close: [...context, F('period', 'month')],
     user: [
       F('username'),
       F('name'),
@@ -3485,7 +3549,7 @@ function FormDialog({
           lease: task.lease,
           version: task.version,
           barcode: scan,
-          device: 'web-tsd',
+          device: simulatedScanner ? 'browser-simulator' : 'web-tsd-hid',
           quantity: phase === 'product' ? v.scan_quantity || 1 : 1,
         },
         false,
@@ -3610,6 +3674,82 @@ function FormDialog({
                   <ArrowRight size={18} />
                 </button>
               </form>
+              {['putaway', 'replenishment'].includes(task.kind) &&
+                line.source_verified &&
+                can('task.move') && (
+                  <details className="process-hint">
+                    <summary>Нужно вернуть товар на источник</summary>
+                    <p>
+                      Физически верните уже взятые единицы. Подтвердите исходный адрес и
+                      сохранность. Учётное перемещение ещё не проведено; резерв задания сохранится.
+                    </p>
+                    <form
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        try {
+                          await run(
+                            'storage.return_to_source',
+                            {
+                              id: task.document_id,
+                              task_version: task.version,
+                              lease: task.lease,
+                              barcode: v.return_code,
+                              reason: v.return_reason,
+                              physical_returned: !!v.return_confirmed,
+                            },
+                            false,
+                          );
+                          setV((old: Row) => ({
+                            ...old,
+                            return_code: '',
+                            return_reason: '',
+                            return_confirmed: false,
+                          }));
+                        } catch (e) {
+                          setError((e as Error).message);
+                        }
+                      }}
+                    >
+                      <label>
+                        Исходная ячейка
+                        <input
+                          aria-label="Адрес возврата при размещении"
+                          value={v.return_code || ''}
+                          required
+                          onChange={(e) => change('return_code', e.target.value)}
+                        />
+                        <ScanSimulator
+                          label="Возврат на источник"
+                          choices={[{ code: src?.code || '', label: src?.code || '' }]}
+                          disabled={busy}
+                          onScan={(code) => change('return_code', code)}
+                        />
+                      </label>
+                      <label>
+                        Основание
+                        <input
+                          aria-label="Основание возврата на источник"
+                          value={v.return_reason || ''}
+                          required
+                          minLength={3}
+                          onChange={(e) => change('return_reason', e.target.value)}
+                        />
+                      </label>
+                      <label>
+                        <input
+                          type="checkbox"
+                          required
+                          checked={!!v.return_confirmed}
+                          onChange={(e) => change('return_confirmed', e.target.checked)}
+                        />
+                        Все взятые по заданию единицы возвращены на источник
+                      </label>
+                      <button className="button" disabled={busy}>
+                        Подтвердить возврат и сбросить сканы
+                      </button>
+                    </form>
+                  </details>
+                )}
               <small className="scan-footer">
                 <Lock size={14} /> Сервер проверяет задание, права, адрес и товар
               </small>

@@ -117,5 +117,12 @@
     "path": "backend/app/modules/workforce",
     "maintainer_role": "WMS backend",
     "boundary": "All writes through the app transaction dispatcher; tenant/warehouse scope is mandatory"
+  },
+  {
+    "app": "wms",
+    "name": "billing",
+    "path": "backend/app/modules/billing",
+    "maintainer_role": "WMS backend",
+    "boundary": "Warehouse service accruals only; scoped periods and immutable historical rates; no payment provider"
   }
 ]

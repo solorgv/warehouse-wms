@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "test:scanner": "node --test tools/testing/scan_simulation.test.mjs",
+    "test:ui": "node --test tools/testing/scan_simulation.test.mjs tools/testing/partial_quantities.test.mjs",
     "build": "node tools/build_wms_web.mjs",
     "format:check": "node tools/format_frontend.mjs --check",
     "format": "node tools/format_frontend.mjs",

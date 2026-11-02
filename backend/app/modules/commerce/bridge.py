@@ -766,6 +766,13 @@ def status(s, u, ident):
             "number": doc["number"],
             "status": doc["status"],
             "version": doc["version"],
+            "schema_version": 2,
+            "owner_id": doc["owner_id"],
+            "warehouse_id": doc["warehouse_id"],
+            "lines": [
+                {"product_id": line["product_id"], "quantity": line["quantity"]}
+                for line in doc["body"].get("lines", [])
+            ],
             "commerce_status": row["status"],
             "shipped_lines": doc["body"].get(
                 "shipped_lines",

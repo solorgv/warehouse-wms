@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:warehouse-platform:commerce-status:v2",
+  "title": "WMS fulfillment projection with verifiable commercial identity",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "number",
+    "status",
+    "version",
+    "owner_id",
+    "warehouse_id",
+    "lines",
+    "commerce",
+    "shipped_lines",
+    "parcels",
+    "returns"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "warehouse_id": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "quantity"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "commerce": {
+      "type": "object",
+      "required": [
+        "source",
+        "external_id",
+        "amount_minor",
+        "currency"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "external_id": {
+          "type": "string"
+        },
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string"
+        }
+      }
+    },
+    "shipped_lines": {
+      "type": "array"
+    },
+    "parcels": {
+      "type": "array"
+    },
+    "returns": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

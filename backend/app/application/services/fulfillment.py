@@ -245,7 +245,9 @@ class FulfillmentServices:
                 q,
                 loc["id"],
                 eid,
-                "Отбор" if task["kind"] == "pick" else "Обратное размещение",
+                {"pick": "Отбор", "putaway": "Размещение", "replenishment": "Пополнение"}.get(
+                    task["kind"], "Обратное размещение"
+                ),
                 doc["id"],
             )
             c.execute(

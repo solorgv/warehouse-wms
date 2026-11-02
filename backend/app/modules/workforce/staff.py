@@ -483,6 +483,13 @@ def trusted_station(c, user):
 
 
 def action_departments(c, action, data):
+    if action == "storage.return_to_source":
+        task = one(
+            c,
+            "SELECT id FROM tasks WHERE document_id=? AND status NOT IN('completed','canceled')",
+            (data.get("id"),),
+        )
+        return action_departments(c, "task.scan", {"id": task["id"] if task else ""})
     if action.startswith("quality."):
         return {"quality"}
     if action == "catalog.measure":
@@ -535,7 +542,11 @@ def action_departments(c, action, data):
 
 
 def guard_action(s, c, user, action, data):
-    if action not in PHYSICAL_ACTIONS and not action.startswith(PHYSICAL_PREFIXES):
+    if (
+        action != "storage.return_to_source"
+        and action not in PHYSICAL_ACTIONS
+        and not action.startswith(PHYSICAL_PREFIXES)
+    ):
         return
     user["_work_command"] = True
     profile = user["work_profile"]

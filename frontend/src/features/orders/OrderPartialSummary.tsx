@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Row, num } from '../../shared/lib/model';
 import { useOperationCommand } from '../../shared/hooks/useOperationCommand';
+import { partialQuantities } from './partialQuantities';
 type Props = {
   document: Row;
   data: Row;
@@ -13,8 +14,7 @@ export default function OrderPartialSummary({ document: doc, data, request, onCh
     [secured, setSecured] = useState(false),
     op = useOperationCommand(data.user.id, 'partial-order', request, onChanged),
     lines: Row[] = doc.body.shipped_lines || [],
-    planned = (doc.body.lines || []).reduce((s: number, x: Row) => s + Number(x.quantity), 0),
-    sent = lines.reduce((s: number, x: Row) => s + Number(x.quantity), 0);
+    quantities = partialQuantities(doc, data.products);
   if (!lines.length) return null;
   const remaining = data.reservations.filter((x: Row) => x.order_id === doc.id),
     canCancel =
@@ -25,9 +25,47 @@ export default function OrderPartialSummary({ document: doc, data, request, onCh
     <section className="card work-form">
       <h3>Фактически переданная часть заказа</h3>
       <b>
-        Передано {num(sent)} из {num(planned)} единиц · {doc.body.shipped_parcels?.length || 0}{' '}
-        коробок
+        Передано коробок: {doc.body.shipped_parcels?.length || 0}. Количество показано отдельно для
+        каждого товара.
       </b>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Товар</th>
+              <th>План</th>
+              <th>Передано</th>
+              <th>Не передано</th>
+            </tr>
+          </thead>
+          <tbody>
+            {quantities.map((row) => (
+              <tr key={row.product_id}>
+                <td>
+                  {row.name}
+                  {row.over_shipped && (
+                    <small className="error">Факт превышает план: требуется разбор</small>
+                  )}
+                </td>
+                <td>
+                  {num(row.planned)} {row.unit}
+                </td>
+                <td>
+                  {num(row.shipped)} {row.unit}
+                </td>
+                <td>
+                  {num(row.not_shipped)} {row.unit}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {doc.status === 'partially_canceled' && (
+        <div className="notice">
+          Неотгруженная часть отменена. Уже переданные товары и их история сохранены.
+        </div>
+      )}
       <p>
         Переданные места сохраняют ярлыки и историю. Оставшиеся товары проходят упаковку, повторную
         передачу или обратное размещение отдельно.

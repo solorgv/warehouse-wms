@@ -90,6 +90,15 @@ def request_export(service, c, user, data):
         404,
     )
     payload = {"table": data.get("table")}
+    format = data.get("format", "csv")
+    need(format in ("csv", "xlsx"), "Выберите CSV или XLSX")
+    if format != "csv":
+        payload["format"] = format
+    if data.get("period"):
+        from app.modules.billing.billing import month
+
+        need(payload["table"] == "charges", "Месяц доступен для начислений")
+        payload["period"] = month(data["period"])
     if payload["table"] == "documents":
         payload["document_kind"] = data.get("document_kind")
     authorize_export(service, user, owner, warehouse, payload)
@@ -425,6 +434,8 @@ class JobQueue:
             row = {k: job[k] for k in fields}
             row["table"] = json.loads(job["payload"]).get("table")
             row["document_kind"] = json.loads(job["payload"]).get("document_kind")
+            row["format"] = json.loads(job["payload"]).get("format", "csv")
+            row["period"] = json.loads(job["payload"]).get("period", "")
             row["downloadable"] = False
             try:
                 self.authorize_job(self.service, user, job)

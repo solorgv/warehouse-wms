@@ -41,6 +41,7 @@ const errors: Record<string, string> = {
   LEASE_EXHAUSTED: 'Превышено число попыток после остановок обработчика.',
   EXPORT_ROW_LIMIT: 'Слишком много строк в одной выгрузке.',
   EXPORT_SIZE_LIMIT: 'Превышен размер одного файла.',
+  EXPORT_CELL_LIMIT: 'Слишком длинная ячейка для Excel. Выберите CSV или уточните отбор.',
   EXPORT_TEMPORARY_FAILURE: 'Временная ошибка формирования файла.',
 };
 
@@ -54,6 +55,8 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
   const [selectedWarehouse, setWarehouse] = useState(warehouse || data.warehouses[0]?.id || '');
   const [table, setTable] = useState(options[0]?.[0] || '');
   const [documentKind, setKind] = useState(docOptions[0]?.[0] || 'order');
+  const [format, setFormat] = useState('xlsx'),
+    [period, setPeriod] = useState('');
   const [jobs, setJobs] = useState<Row[]>([]),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false);
@@ -113,6 +116,8 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
       owner_id: selectedOwner,
       warehouse_id: selectedWarehouse,
       table,
+      format,
+      ...(table === 'charges' && period ? { period } : {}),
       ...(table === 'documents' ? { document_kind: documentKind } : {}),
     };
     const key = JSON.stringify(payload);
@@ -169,6 +174,29 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
         </div>
         <div className="export-fields">
           <label>
+            Формат
+            <select
+              aria-label="Формат отчёта"
+              value={format}
+              onChange={(e) => setFormat(e.target.value)}
+            >
+              <option value="xlsx">Excel · XLSX</option>
+              <option value="csv">CSV</option>
+            </select>
+          </label>
+          {table === 'charges' && (
+            <label>
+              Расчётный месяц
+              <input
+                aria-label="Месяц начислений в отчёте"
+                type="month"
+                value={period}
+                onChange={(e) => setPeriod(e.target.value)}
+              />
+              <small>Пустое поле — все периоды</small>
+            </label>
+          )}
+          <label>
             Владелец
             <select
               aria-label="Владелец"
@@ -224,7 +252,9 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
           )}
         </div>
         <div className="export-create">
-          <small>CSV · выбранные владелец и склад · доступ проверяется при скачивании</small>
+          <small>
+            {format.toUpperCase()} · выбранные владелец и склад · доступ проверяется при скачивании
+          </small>
           <button
             className="button primary"
             onClick={create}
@@ -265,7 +295,8 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
                   : ''}
               </b>
               <small>
-                {date(job.created)} · {states[job.status] || job.status}
+                {date(job.created)} · {(job.format || 'csv').toUpperCase()}{' '}
+                {job.period ? ' · ' + job.period : ''} · {states[job.status] || job.status}
                 {job.status === 'succeeded' ? ' · ' + num(job.rows || 0) + ' строк' : ''}
                 {job.status === 'running' && job.progress
                   ? ' · ' + num(job.progress) + ' обработано'
@@ -282,7 +313,7 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
               {job.downloadable && (
                 <a className="button primary" href={job.download_url}>
                   <Download size={16} />
-                  Скачать CSV
+                  Скачать {(job.format || 'csv').toUpperCase()}
                 </a>
               )}
               {job.status === 'failed' && (

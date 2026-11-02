@@ -110,6 +110,18 @@ class Service(
         from app.modules.inventory.unit_inventory import guard as unit_inventory_guard
 
         unit_inventory_guard(self, c, u, a, d)
+        if a == "tariff.save" or a.startswith("billing."):
+            from app.modules.billing.billing import command
+
+            return command(self, c, u, a, d)
+        if a == "orders.bulk.reserve":
+            from app.modules.orders.bulk import reserve
+
+            return reserve(self, c, u, d)
+        if a.startswith("storage."):
+            from app.modules.storage.planning import command
+
+            return command(self, c, u, a, d)
         if a.startswith("unit_inventory."):
             from app.modules.inventory.unit_inventory import command
 
@@ -912,6 +924,24 @@ class Service(
             need(kind in ("service", "claim", "wave", "trip"), "Неверный тип документа")
             if kind == "service":
                 positive(d.get("quantity", 1))
+                if d.get("service_code"):
+                    from app.modules.billing.billing import service_choices
+
+                    selected = next(
+                        (
+                            x
+                            for x in service_choices(self, c, u, d.get("owner_id"))
+                            if x["service"] == d["service_code"]
+                        ),
+                        None,
+                    )
+                    need(
+                        selected,
+                        "Для услуги нет действующего тарифа. Обратитесь к финансовому специалисту",
+                        409,
+                        "SERVICE_TARIFF_REQUIRED",
+                    )
+                    d = {**d, "service_name": selected["name"], "service_unit": selected["unit"]}
             doc = self.newdoc(c, u, kind, d, "open")
             self.event(c, u, a, doc["id"], doc["owner_id"], doc["warehouse_id"])
             return {"id": doc["id"]}
@@ -930,6 +960,16 @@ class Service(
             need(doc["status"] != "completed", "Документ уже закрыт")
             body = json.loads(doc["body"])
             body["resolution"] = d.get("resolution", "Выполнено")
+            if doc["kind"] == "service" and body.get("service_code"):
+                from app.modules.billing.billing import service_choices
+
+                need(
+                    body["service_code"]
+                    in {x["service"] for x in service_choices(self, c, u, doc["owner_id"])},
+                    "Тариф услуги отключён. Финансовый специалист должен восстановить ставку до проведения",
+                    409,
+                    "SERVICE_TARIFF_REQUIRED",
+                )
             self.save_doc(c, doc, body, "completed")
             eid = self.event(c, u, a, doc["id"], doc["owner_id"], doc["warehouse_id"])
             if doc["kind"] == "service":
@@ -938,98 +978,9 @@ class Service(
                     eid,
                     doc["owner_id"],
                     doc["warehouse_id"],
-                    "service",
+                    body.get("service_code") or "service",
                     body.get("quantity", 1),
                 )
-            return {}
-        if a == "tariff.save":
-            rate = dec(d["rate"])
-            need(rate >= 0, "Ставка не может быть отрицательной")
-            owner = d.get("owner_id", "")
-            self.scope(u, owner)
-            ident = d.get("id") or uid("tar_")
-            c.execute(
-                "INSERT INTO tariffs VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id)DO UPDATE SET rate=excluded.rate,name=excluded.name,active=excluded.active,version=tariffs.version+1",
-                (
-                    ident,
-                    owner,
-                    d["service"],
-                    d["name"],
-                    qty(rate),
-                    d.get("unit", "операция"),
-                    int(d.get("active", 1)),
-                    1,
-                ),
-            )
-            self.event(c, u, a, ident, owner)
-            return {}
-        if a == "billing.calculate":
-            period = d.get("period", date.today().strftime("%Y-%m"))
-            need(len(period) == 7, "Укажите период ГГГГ-ММ")
-            need(
-                not one(
-                    c,
-                    "SELECT id FROM charges WHERE period=? AND status='closed'",
-                    (period,),
-                ),
-                "Период закрыт; используйте корректировку",
-            )
-            return {
-                "total": qty(
-                    sum(
-                        (
-                            dec(r["amount"])
-                            for r in records(c, "SELECT * FROM charges WHERE period=?", (period,))
-                            if self.visible(u, r)
-                        ),
-                        Decimal(0),
-                    )
-                )
-            }
-        if a == "billing.close":
-            period = d["period"]
-            rows = [
-                r
-                for r in records(
-                    c,
-                    "SELECT * FROM charges WHERE period=? AND status='open'",
-                    (period,),
-                )
-                if self.visible(u, r)
-            ]
-            need(rows, "Нет открытых начислений")
-            for r in rows:
-                c.execute("UPDATE charges SET status='closed'WHERE id=?", (r["id"],))
-            self.event(c, u, a, period, details={"count": len(rows)})
-            return {}
-        if a == "billing.adjust":
-            self.scope(u, d.get("owner_id"), d.get("warehouse_id"))
-            need(d.get("reason"), "Укажите основание корректировки")
-            amount = dec(d["amount"])
-            eid = self.event(
-                c,
-                u,
-                a,
-                d.get("period", ""),
-                d["owner_id"],
-                d["warehouse_id"],
-                {"reason": d["reason"]},
-            )
-            c.execute(
-                "INSERT INTO charges VALUES(?,?,?,?,?,?,?,?,?,?)",
-                (
-                    uid("chg_"),
-                    eid,
-                    d["owner_id"],
-                    d["warehouse_id"],
-                    "adjustment",
-                    "1",
-                    qty(amount),
-                    qty(amount),
-                    date.today().strftime("%Y-%m"),
-                    "open",
-                ),
-            )
             return {}
         if a == "user.save":
             return self.save_user(c, u, d)

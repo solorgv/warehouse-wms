@@ -1,6 +1,11 @@
 """Central command-to-permission registry. No request bypasses this boundary."""
 
 ACTION_PERMS = {
+    "orders.bulk.reserve": "order.reserve",
+    "storage.plan": "move.write",
+    "storage.cancel": "move.write",
+    "storage.retarget": "move.write",
+    "storage.return_to_source": "task.move",
     "product.save": "products.write",
     "location.save": "location.write",
     "receipt.create": "receipt.write",

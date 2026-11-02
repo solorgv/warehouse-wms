@@ -945,3 +945,125 @@
     min-width: 0;
   }
 }
+
+.operation-workspace {
+  margin-bottom: 20px;
+}
+.operation-workspace.card,
+.operation-workspace > .card {
+  padding: 22px;
+}
+.operation-workspace h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+}
+.operation-workspace p {
+  line-height: 1.6;
+  color: #5a6f7c;
+}
+.operation-workspace label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.operation-workspace input:not([type='checkbox']),
+.operation-workspace select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #bdcdd6;
+  border-radius: 8px;
+  background: white;
+  color: #233e4c;
+}
+.operation-workspace .form-grid {
+  margin: 18px 0;
+}
+.operation-workspace summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 4px 0;
+}
+.operation-result {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid #e2e9ed;
+}
+.operation-result > span {
+  flex: 1;
+  min-width: 160px;
+}
+.operation-result small {
+  display: block;
+  color: #627784;
+  margin-top: 4px;
+}
+.batch-selection {
+  max-height: 310px;
+  overflow: auto;
+  margin: 16px 0;
+}
+.batch-selection label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e0e9ed;
+  padding: 12px 0;
+}
+.batch-selection label span {
+  font-size: 12px;
+  color: #607783;
+}
+.control-bar {
+  flex-wrap: wrap;
+}
+.saved-view {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  flex-basis: 100%;
+  padding: 4px 0;
+}
+.saved-view small {
+  color: #466c72;
+}
+.process-hint {
+  padding: 13px 17px;
+  margin-bottom: 18px;
+  border: 1px solid #d3e4dd;
+  border-radius: 12px;
+  background: #f6fbf8;
+}
+.process-hint summary {
+  cursor: pointer;
+  color: #245d50;
+  font-weight: 600;
+}
+.process-hint p {
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.process-hint a {
+  color: #087f68;
+}
+@media (max-width: 650px) {
+  .operation-workspace .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .operation-workspace .toolbar {
+    flex-wrap: wrap;
+  }
+  .batch-selection label {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .operation-result > .button {
+    width: 100%;
+  }
+}

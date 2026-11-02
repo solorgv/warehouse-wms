@@ -136,14 +136,17 @@ class ExportWorker:
                 if table == "documents":
                     where += " AND kind=?"
                     args.append(payload["document_kind"])
-                if table == "charges" and payload.get("period"):
+                if table in ("charges", "billing_summary") and payload.get("period"):
                     where += " AND period=?"
                     args.append(payload["period"])
+                from app.application.report_definitions import REPORTS, LABELS, sql
+
+                source = "(" + sql(table, self.db.kind) + ") summary" if table in REPORTS else table
                 query = (
                     "SELECT "
                     + ",".join(columns)
                     + " FROM "
-                    + table
+                    + source
                     + " WHERE "
                     + where
                     + " ORDER BY id"
@@ -158,7 +161,7 @@ class ExportWorker:
                 last_beat = time.monotonic()
                 writer = csv.DictWriter(
                     LimitedOutput(output, self.max_bytes),
-                    fieldnames=columns,
+                    fieldnames=[LABELS.get(k, k) for k in columns] if table in REPORTS else columns,
                     delimiter=";",
                 )
                 writer.writeheader()
@@ -196,7 +199,11 @@ class ExportWorker:
                                     ("=", "+", "-", "@", "\t", "\r", "\n")
                                 ):
                                     cells[key] = "'" + value
-                            writer.writerow(cells)
+                            writer.writerow(
+                                {LABELS.get(k, k): v for k, v in cells.items()}
+                                if table in REPORTS
+                                else cells
+                            )
                             count += 1
                             need(
                                 count <= self.max_rows,

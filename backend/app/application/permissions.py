@@ -1,6 +1,10 @@
 """Central command-to-permission registry. No request bypasses this boundary."""
 
 ACTION_PERMS = {
+    "billing.contract.save": "billing.write",
+    "storage.rule.save": "move.write",
+    "storage.auto.run": "move.write",
+    "order.reserve.partial": "order.reserve",
     "orders.bulk.reserve": "order.reserve",
     "storage.plan": "move.write",
     "storage.cancel": "move.write",

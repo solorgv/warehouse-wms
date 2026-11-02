@@ -64,6 +64,8 @@ import ReportExports from '../features/reports/ReportExports';
 import ProductDossier from '../features/catalog/ProductDossier';
 import { TypedFields } from '../features/catalog/ProductGovernance';
 import OrderPartialSummary from '../features/orders/OrderPartialSummary';
+import PartialSupply from '../features/orders/PartialSupply';
+import AutomaticPlanning from '../features/storage/AutomaticPlanning';
 import DocumentFields from '../shared/forms/DocumentFields';
 import GuideRoleEntry, { readGuideContext } from '../shared/navigation/GuideRoleEntry';
 import OrderContents from '../features/orders/OrderContents';
@@ -1450,6 +1452,15 @@ function App() {
   function renderLocations() {
     return (
       <>
+        {can('move.write') && can('stock.read') && (
+          <AutomaticPlanning
+            data={data}
+            owner={owner}
+            warehouse={warehouse}
+            request={api}
+            onChanged={load}
+          />
+        )}
         {can('move.write') && (
           <StoragePlanning
             data={data}
@@ -2274,13 +2285,22 @@ function App() {
           />
         )}
         {r.kind === 'order' && (
-          <OrderPartialSummary
-            key={data.user.id + r.id}
-            document={r}
-            data={data}
-            request={api}
-            onChanged={refreshDetail}
-          />
+          <>
+            <PartialSupply
+              key={'supply' + data.user.id + r.id}
+              document={r}
+              data={data}
+              request={api}
+              onChanged={refreshDetail}
+            />
+            <OrderPartialSummary
+              key={data.user.id + r.id}
+              document={r}
+              data={data}
+              request={api}
+              onChanged={refreshDetail}
+            />
+          </>
         )}
         {['order', 'receipt'].includes(r.kind) && (
           <DocumentFields

@@ -19,6 +19,18 @@ from app.shared.errors import need, AppError
 from app.shared.document_permissions import DOC_READ
 
 EXPORTS = {
+    "stock_summary": (
+        "stock.read",
+        "id,owner_id,warehouse_id,product_id,sku,name,unit,location,quality,state,quantity,reserved_quantity",
+    ),
+    "order_summary": (
+        "order.read",
+        "id,owner_id,warehouse_id,status,order_count,oldest_created,last_updated",
+    ),
+    "billing_summary": (
+        "billing.read",
+        "id,owner_id,warehouse_id,service,period,status,operation_count,amount",
+    ),
     "products": (
         "products.read",
         "id,owner_id,sku,name,type,unit,barcodes,tracking,expiry_required,min_days,weight_g,length_mm,width_mm,height_mm,temperature,price,active,attributes,bom,version,created",
@@ -97,7 +109,7 @@ def request_export(service, c, user, data):
     if data.get("period"):
         from app.modules.billing.billing import month
 
-        need(payload["table"] == "charges", "Месяц доступен для начислений")
+        need(payload["table"] in ("charges", "billing_summary"), "Месяц доступен для начислений")
         payload["period"] = month(data["period"])
     if payload["table"] == "documents":
         payload["document_kind"] = data.get("document_kind")

@@ -51,6 +51,7 @@
   "wms:returns -> quality",
   "wms:shipping -> containers",
   "wms:shipping -> integration",
+  "wms:shipping -> orders",
   "wms:shipping -> picking",
   "wms:shipping -> workforce",
   "wms:storage -> identity",

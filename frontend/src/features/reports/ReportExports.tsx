@@ -9,6 +9,9 @@ type Props = {
   request: (url: string, body?: Row) => Promise<any>;
 };
 const tables = [
+  ['stock_summary', 'Сводка остатков и резервов по ячейкам', 'stock.read'],
+  ['order_summary', 'Заказы по этапам и возраст ожидания', 'order.read'],
+  ['billing_summary', 'Сверка начислений по услугам и месяцам', 'billing.read'],
   ['stock', 'Остатки по аналитикам', 'stock.read'],
   ['documents', 'Реестр документов', ''],
   ['movements', 'Движения товаров', 'stock.read'],
@@ -117,7 +120,7 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
       warehouse_id: selectedWarehouse,
       table,
       format,
-      ...(table === 'charges' && period ? { period } : {}),
+      ...(['charges', 'billing_summary'].includes(table) && period ? { period } : {}),
       ...(table === 'documents' ? { document_kind: documentKind } : {}),
     };
     const key = JSON.stringify(payload);
@@ -184,7 +187,7 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
               <option value="csv">CSV</option>
             </select>
           </label>
-          {table === 'charges' && (
+          {['charges', 'billing_summary'].includes(table) && (
             <label>
               Расчётный месяц
               <input
@@ -192,6 +195,7 @@ export default function ReportExports({ data, owner, warehouse, request }: Props
                 type="month"
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
+                onInput={(e) => setPeriod(e.currentTarget.value)}
               />
               <small>Пустое поле — все периоды</small>
             </label>

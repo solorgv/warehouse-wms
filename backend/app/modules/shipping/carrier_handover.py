@@ -442,6 +442,10 @@ def command(s, c, u, a, d):
             body.setdefault("shipped_parcels", []).append(parcel["id"])
             body["last_handover_id"] = handover["id"]
             remaining = one(c, "SELECT id FROM reservations WHERE order_id=?", (doc["id"],))
+            if body.get("partial_supply"):
+                from app.modules.orders.supply import remaining as outstanding
+
+                remaining = remaining or bool(outstanding(body))
             status = "partially_shipped" if remaining else "shipped"
             s.save_doc(c, doc, body, status)
             s.charge(c, eid, doc["owner_id"], doc["warehouse_id"], "ship", 1)
@@ -671,6 +675,19 @@ def cancel_remaining(s, c, u, d):
         "SELECT r.*,st.product_id FROM reservations r JOIN stock st ON st.id=r.stock_id WHERE r.order_id=?",
         (doc["id"],),
     )
+    if not rows and body.get("partial_supply"):
+        body["remaining_cancel_reason"] = d["reason"]
+        s.save_doc(c, doc, body, "partially_canceled")
+        s.event(
+            c,
+            u,
+            "order.remaining.cancel",
+            doc["id"],
+            doc["owner_id"],
+            doc["warehouse_id"],
+            {"reason": d["reason"], "remaining_physical_reverse_required": False},
+        )
+        return {"id": doc["id"], "status": "partially_canceled", "already_shipped_preserved": True}
     need(rows, "Нет оставшихся товаров для отмены", 409)
     destination = s.default_location(c, doc["warehouse_id"], "storage")
     lines = [

@@ -131,5 +131,6 @@ export function useOperationCommand(
     error,
     message,
     setError,
+    setMessage,
   };
 }

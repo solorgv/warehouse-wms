@@ -104,22 +104,47 @@ class DocumentServices:
         if not t:
             return
         q = dec(quantity)
-        amount = (q * dec(t["rate"])).quantize(Decimal(".01"))
-        c.execute(
+        from app.modules.billing.contracts import rate
+
+        applied_rate, proof = rate(c, t, wh, q)
+        amount = (q * dec(applied_rate)).quantize(Decimal(".01"))
+        charge_id = uid("chg_")
+        inserted = c.execute(
             "INSERT OR IGNORE INTO charges VALUES(?,?,?,?,?,?,?,?,?,?)",
             (
-                uid("chg_"),
+                charge_id,
                 eid,
                 owner,
                 wh,
                 service,
                 qty(q),
-                t["rate"],
+                applied_rate,
                 str(amount),
                 posting_period(c, owner, wh),
                 "open",
             ),
         )
+        if proof and inserted.rowcount:
+            event = one(c, "SELECT user_id FROM events WHERE id=?", (eid,))
+            self.event(
+                c,
+                {"id": event["user_id"]},
+                "billing.pricing",
+                charge_id,
+                owner,
+                wh,
+                {
+                    "pricing": {
+                        service: {
+                            **proof,
+                            "quantity": qty(q),
+                            "rate": applied_rate,
+                            "amount": str(amount),
+                        }
+                    },
+                    "source_event_id": eid,
+                },
+            )
 
     def emit(self, c, eid, owner, kind, body):
         event = one(c, "SELECT warehouse_id,created FROM events WHERE id=?", (eid,))

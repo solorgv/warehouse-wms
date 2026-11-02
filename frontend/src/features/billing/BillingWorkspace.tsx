@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Row, money, num } from '../../shared/lib/model';
+import BillingContracts from './BillingContracts';
 
 export default function BillingWorkspace({
   data,
@@ -20,9 +21,14 @@ export default function BillingWorkspace({
     [record, setRecord] = useState<Row | null>(null),
     [error, setError] = useState('');
   const can = (p: string) => data.permissions.includes(p);
+  const lastScope = useRef('');
   useEffect(() => {
     let live = true;
-    setRecord(null);
+    const currentScope = [data.user.id, owner, warehouse, period].join('|');
+    if (lastScope.current !== currentScope) {
+      setRecord(null);
+      lastScope.current = currentScope;
+    }
     request(
       'billing/statement?' +
         new URLSearchParams({ period, owner_id: owner, warehouse_id: warehouse }),
@@ -34,7 +40,10 @@ export default function BillingWorkspace({
         }
       })
       .catch((e) => {
-        if (live) setError(e.message);
+        if (live) {
+          setRecord(null);
+          setError(e.message);
+        }
       });
     return () => {
       live = false;
@@ -85,6 +94,7 @@ export default function BillingWorkspace({
               type="month"
               value={period}
               onChange={(e) => setPeriod(e.target.value)}
+              onInput={(e) => setPeriod(e.currentTarget.value)}
             />
           </label>
         </div>
@@ -161,6 +171,11 @@ export default function BillingWorkspace({
                 <span>
                   <b>{label(c.service)}</b>
                   {c.source_number && <small>Документ: {c.source_number}</small>}
+                  {c.pricing && (
+                    <small>
+                      {c.pricing.name} · версия {c.pricing.version} · от {c.pricing.threshold}
+                    </small>
+                  )}
                   {c.note && (
                     <small>
                       {c.note}
@@ -179,6 +194,20 @@ export default function BillingWorkspace({
             ))}
           </section>
         </>
+      )}
+      {record && (
+        <BillingContracts
+          data={data}
+          contracts={record.contracts || []}
+          request={request}
+          onChanged={async () => {
+            const r = await request(
+              'billing/statement?' +
+                new URLSearchParams({ period, owner_id: owner, warehouse_id: warehouse }),
+            );
+            setRecord(r);
+          }}
+        />
       )}
       <section className="card">
         <h3>Тарифы · {tariffs.length}</h3>

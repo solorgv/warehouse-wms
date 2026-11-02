@@ -110,6 +110,14 @@ class Service(
         from app.modules.inventory.unit_inventory import guard as unit_inventory_guard
 
         unit_inventory_guard(self, c, u, a, d)
+        if a == "order.reserve.partial":
+            from app.modules.orders.supply import command
+
+            return command(self, c, u, d)
+        if a in ("storage.rule.save", "storage.auto.run"):
+            from app.modules.storage.automatic import command
+
+            return command(self, c, u, a, d)
         if a == "tariff.save" or a.startswith("billing."):
             from app.modules.billing.billing import command
 
@@ -732,6 +740,9 @@ class Service(
                 for t in records(c, "SELECT body FROM tasks WHERE document_id=?", (doc["id"],))
                 for l in json.loads(t["body"]).get("lines", [])
             )
+            picked = picked and bool(
+                one(c, "SELECT id FROM reservations WHERE order_id=? LIMIT 1", (doc["id"],))
+            )
             if picked:
                 lines = []
                 for r in records(
@@ -754,7 +765,7 @@ class Service(
                 status = "cancel_requested"
             else:
                 c.execute("DELETE FROM reservations WHERE order_id=?", (doc["id"],))
-                status = "canceled"
+                status = "partially_canceled" if body.get("shipped_lines") else "canceled"
             c.execute(
                 "UPDATE tasks SET status='canceled',lease='',version=version+1 WHERE document_id=? AND kind='pick' AND status<>'completed'",
                 (doc["id"],),

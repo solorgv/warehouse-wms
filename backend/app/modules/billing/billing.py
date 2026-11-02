@@ -42,7 +42,7 @@ def scoped(s, c, u, d, period):
         r
         for r in records(
             c,
-            "SELECT ch.*,e.details AS source_details,d.number AS source_number FROM charges ch LEFT JOIN events e ON e.id=ch.event_id LEFT JOIN tasks t ON t.id=e.object_id LEFT JOIN documents d ON d.id=COALESCE(t.document_id,e.object_id) AND d.owner_id=ch.owner_id AND d.warehouse_id=ch.warehouse_id WHERE ch.period=? ORDER BY ch.id",
+            "SELECT ch.*,e.details AS source_details,pricing.details AS pricing_details,d.number AS source_number FROM charges ch LEFT JOIN events e ON e.id=ch.event_id LEFT JOIN events pricing ON pricing.object_id=ch.id AND pricing.action='billing.pricing' LEFT JOIN tasks t ON t.id=e.object_id LEFT JOIN documents d ON d.id=COALESCE(t.document_id,e.object_id) AND d.owner_id=ch.owner_id AND d.warehouse_id=ch.warehouse_id WHERE ch.period=? ORDER BY ch.id",
             (period,),
         )
         if s.visible(u, r)
@@ -52,6 +52,8 @@ def scoped(s, c, u, d, period):
 
 
 def statement(s, u, query):
+    from app.modules.billing.contracts import list_contracts
+
     with s.db.connect() as c:
         from app.modules.workforce.staff import fresh
 
@@ -65,6 +67,11 @@ def statement(s, u, query):
             row["reference_period"] = (
                 details.get("reference_period", "") if row["service"] == "adjustment" else ""
             )
+            row["pricing"] = (
+                json.loads(row.pop("pricing_details") or "{}")
+                .get("pricing", {})
+                .get(row["service"])
+            )
         groups = {}
         for row in charges:
             key = row["service"]
@@ -76,6 +83,23 @@ def statement(s, u, query):
             group["count"] += 1
         return {
             "period": period,
+            "contracts": [
+                r
+                for t in records(c, "SELECT id,owner_id FROM tariffs")
+                if s.visible(u, t)
+                for r in list_contracts(c, t["id"])
+                if s.visible(u, r)
+                and (
+                    not query.get("owner_id")
+                    or not r["owner_id"]
+                    or r["owner_id"] == query["owner_id"]
+                )
+                and (
+                    not query.get("warehouse_id")
+                    or not r["warehouse_id"]
+                    or r["warehouse_id"] == query["warehouse_id"]
+                )
+            ],
             "charges": charges,
             "groups": [
                 {**g, "quantity": qty(g["quantity"]), "amount": qty(g["amount"])}
@@ -121,6 +145,10 @@ def catalog(s, u, query):
 
 
 def command(s, c, u, action, d):
+    if action == "billing.contract.save":
+        from app.modules.billing.contracts import save
+
+        return save(s, c, u, d)
     if action == "tariff.save":
         ident = d.get("id")
         old = s.get(c, "tariffs", ident, u) if ident else None

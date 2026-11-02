@@ -9,6 +9,18 @@ from contextlib import contextmanager
 _connections = ContextVar("warehouse_connections", default={})
 
 
+class DecimalSum:
+    def __init__(self):
+        self.value = Decimal(0)
+
+    def step(self, value):
+        if value is not None:
+            self.value += Decimal(str(value))
+
+    def finalize(self):
+        return str(self.value)
+
+
 def current_connection(db):
     return _connections.get().get(id(db))
 
@@ -237,6 +249,7 @@ class Database:
     def connect(self):
         c = sqlite3.connect(self.path, timeout=20)
         c.row_factory = sqlite3.Row
+        c.create_aggregate("decimal_sum", 1, DecimalSum)
         c.create_function(
             "lower",
             1,

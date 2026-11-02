@@ -43,7 +43,7 @@ class StockServices:
 
         return q - held(c, sid) - material_held(c, sid, except_disposition)
 
-    def alloc(self, c, u, pid, wh, quantity, owner):
+    def alloc(self, c, u, pid, wh, quantity, owner, *, allow_partial=False):
         p = self.product(c, u, pid)
         self.scope(u, owner, wh)
         need(p["owner_id"] == owner, "Неверный владелец товара")
@@ -77,14 +77,16 @@ class StockServices:
             if left <= 0:
                 break
         need(
-            left <= 0,
+            allow_partial or left <= 0,
             f"Недостаточно доступного товара «{p['name']}»: не хватает {qty(left)}",
             409,
             "INSUFFICIENT_STOCK",
         )
         return result
 
-    def validate_location(self, c, u, p, locid, wh, quantity, exclude_stock=None):
+    def validate_location(
+        self, c, u, p, locid, wh, quantity, exclude_stock=None, capacity_order=None
+    ):
         from app.modules.workforce.staff import guard_location
 
         guard_location(c, u, locid)
@@ -97,6 +99,23 @@ class StockServices:
             from app.modules.inbound.unknown import occupancy
 
             weight, volume = occupancy(c, locid)
+            from app.modules.storage.capacity import held, incoming
+
+            held_weight, held_volume = held(c, locid, capacity_order)
+            weight += held_weight
+            volume += held_volume
+            if loc["kind"] in ("storage", "long"):
+                workflow = one(c, "SELECT value FROM settings WHERE key='workflow'")
+                if not workflow or not json.loads(workflow["value"]).get("allow_mixed_owners"):
+                    for planned in incoming(c, locid, capacity_order):
+                        other = one(
+                            c, "SELECT owner_id FROM products WHERE id=?", (planned["product_id"],)
+                        )
+                        need(
+                            other["owner_id"] == p["owner_id"],
+                            "Ячейка уже запланирована для другого клиента",
+                            409,
+                        )
             for s in records(
                 c,
                 "SELECT s.*,p.weight_g,p.length_mm,p.width_mm,p.height_mm FROM stock s JOIN products p ON p.id=s.product_id WHERE s.location_id=?",
@@ -180,7 +199,9 @@ class StockServices:
             p["unit"] != "шт" or amount == amount.to_integral(),
             "Штучный товар нельзя учитывать дробным количеством",
         )
-        self.validate_location(c, u, p, locid, wh, amount)
+        self.validate_location(
+            c, u, p, locid, wh, amount, capacity_order=attrs.pop("capacity_order", None)
+        )
         a = {k: str(attrs.get(k, "")) for k in ("lot", "expiry", "serial", "mark_raw", "lpn")}
         a["quality"] = attrs.get("quality", "useful")
         a["state"] = attrs.get("state", "stock")
@@ -398,6 +419,7 @@ class StockServices:
             eid,
             reason,
             inventory_id=inventory_id,
+            capacity_order=order,
             **attrs,
         )
 

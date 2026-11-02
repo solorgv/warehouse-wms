@@ -203,6 +203,8 @@ Object.assign(kind, { putaway: 'Размещение', replenishment: 'Попо�
 
 Object.assign(fieldNames, {
   service_code: 'Дополнительная услуга',
+  partial_supply: 'Обеспечение частями',
+  handover_control: 'Передача по точному составу мест',
   service_name: 'Название услуги',
   service_unit: 'Единица услуги',
   unit_resolution_act_id: 'Акт разбора складского расхождения',

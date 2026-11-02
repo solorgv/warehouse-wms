@@ -33,6 +33,7 @@ class Server(ThreadingHTTPServer):
         )
         self.worker_stop = None
         self.worker_thread = None
+        self.planning_thread = None
 
     def start_worker(self):
         import threading
@@ -47,12 +48,20 @@ class Server(ThreadingHTTPServer):
             daemon=True,
         )
         self.worker_thread.start()
+        from app.application.planning_worker import PlanningWorker
+
+        self.planning_thread = threading.Thread(
+            target=PlanningWorker(self.db).run, args=(self.worker_stop,), daemon=True
+        )
+        self.planning_thread.start()
 
     def server_close(self):
         if self.worker_stop:
             self.worker_stop.set()
         if self.worker_thread:
             self.worker_thread.join(timeout=5)
+        if self.planning_thread:
+            self.planning_thread.join(timeout=5)
         super().server_close()
 
 
@@ -576,6 +585,17 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(
                 200,
                 statement(
+                    self.server.service,
+                    self.user(),
+                    {k: v[0] for k, v in parse_qs(parsed.query).items()},
+                ),
+            )
+        if path == "/api/storage/automatic":
+            from app.modules.storage.automatic import page
+
+            return self.send(
+                200,
+                page(
                     self.server.service,
                     self.user(),
                     {k: v[0] for k, v in parse_qs(parsed.query).items()},

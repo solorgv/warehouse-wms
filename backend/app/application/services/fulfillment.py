@@ -52,13 +52,25 @@ class FulfillmentServices:
         )
         return ident
 
-    def reserve(self, c, u, ident):
+    def reserve(self, c, u, ident, *, allow_partial=False):
         doc = self.get(c, "documents", ident, u)
+        body = json.loads(doc["body"])
         need(
-            doc["kind"] == "order" and doc["status"] in ("new", "waiting"),
+            doc["kind"] == "order"
+            and (
+                doc["status"] in ("new", "waiting")
+                or doc["status"] == "partially_shipped"
+                and body.get("partial_supply")
+            ),
             "Заказ уже выпущен / не допускает резервирования",
         )
-        body = json.loads(doc["body"])
+        if allow_partial or body.get("partial_supply"):
+            from app.modules.orders.supply import guard, remaining
+
+            guard(c, doc, body)
+        if allow_partial:
+            body["partial_supply"] = True
+            body["handover_control"] = True
         need(not body.get("is_fake_order"), "Фиктивный заказ нельзя выпускать")
         need(
             not body.get("not_before") or body["not_before"] <= date.today().isoformat(),
@@ -74,9 +86,21 @@ class FulfillmentServices:
                 )
             from app.modules.inventory.unit_resolution import remaining_for_reserve
 
-            grouped = remaining_for_reserve(c, doc, body, grouped)
+            grouped = (
+                remaining(body)
+                if body.get("partial_supply")
+                else remaining_for_reserve(c, doc, body, grouped)
+            )
             for pid, total in grouped.items():
-                for s, q in self.alloc(c, u, pid, doc["warehouse_id"], total, doc["owner_id"]):
+                for s, q in self.alloc(
+                    c,
+                    u,
+                    pid,
+                    doc["warehouse_id"],
+                    total,
+                    doc["owner_id"],
+                    allow_partial=allow_partial,
+                ):
                     old = one(
                         c,
                         "SELECT * FROM reservations WHERE order_id=? AND stock_id=?",
@@ -108,13 +132,33 @@ class FulfillmentServices:
             c.execute("ROLLBACK TO reserve_all")
             c.execute("RELEASE reserve_all")
             body["wait_reason"] = str(ex)
-            self.save_doc(c, doc, body, "waiting")
-            return {"status": "waiting", "message": str(ex)}
+            status = (
+                "partially_shipped"
+                if body.get("partial_supply") and body.get("shipped_lines")
+                else "waiting"
+            )
+            self.save_doc(c, doc, body, status)
+            return {"status": status, "message": str(ex)}
         c.execute("RELEASE reserve_all")
+        if not allocations and body.get("partial_supply"):
+            body["wait_reason"] = "Нет доступного товара для следующей части"
+            status = "partially_shipped" if body.get("shipped_lines") else "waiting"
+            self.save_doc(c, doc, body, status)
+            return {"status": status, "message": body["wait_reason"]}
         need(allocations, "Заказ не содержит складских товаров")
         body.pop("wait_reason", None)
         self.save_doc(c, doc, body, "picking")
         tid = self.newtask(c, doc, "pick", allocations)
+        if body.get("partial_supply"):
+            self.event(
+                c,
+                u,
+                "order.supply.batch",
+                ident,
+                doc["owner_id"],
+                doc["warehouse_id"],
+                {"task_id": tid, "allocations": allocations},
+            )
         self.event(c, u, "order.reserve", ident, doc["owner_id"], doc["warehouse_id"])
         return {"status": "picking", "task_id": tid}
 
@@ -343,6 +387,12 @@ class FulfillmentServices:
             "Сначала завершите все задания отбора",
         )
         body = json.loads(doc["body"])
+        need(
+            not body.get("partial_supply"),
+            "Частичное обеспечение упаковывается по точному составу коробок: откройте ТСД → многоместная упаковка",
+            409,
+            "PACK_EXACT_PLACES_REQUIRED",
+        )
         body["packing_mode"] = "single" if int(d.get("boxes", 1)) == 1 else "legacy_aggregate"
         scans = d.get("scans", [])
         verify_all = d.get("verify_all") and self.permitted(u, "pack.override")

@@ -9,6 +9,11 @@ from app.shared.errors import need
 
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 NUMERIC = {
+    "Количество",
+    "Резерв заданий",
+    "Заказов",
+    "Начислений",
+    "Сумма, ₽",
     "quantity",
     "rate",
     "amount",

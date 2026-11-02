@@ -147,7 +147,13 @@ def command(s, c, u, action, d):
                 "CUSTODY_CONFIRMATION_REQUIRED",
             )
             loc = s.validate_location(
-                c, u, p, d.get("destination_id"), stock["warehouse_id"], dec(line["quantity"])
+                c,
+                u,
+                p,
+                d.get("destination_id"),
+                stock["warehouse_id"],
+                dec(line["quantity"]),
+                capacity_order=doc["id"],
             )
             unlocked(c, stock["owner_id"], loc["id"])
             need(

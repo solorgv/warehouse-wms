@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-02",
+  "iteration": "planning-partial-supply-seller-contracts-reports",
+  "payment_runtime": "disabled",
+  "payment_provider_connected": false,
+  "industrial_acceptance": false,
+  "requirements_retained": 299,
+  "acceptance_scenarios_retained": 123,
+  "roles_retained": 17,
+  "app": "wms",
+  "full_sqlite": {
+    "ok": true,
+    "app": "wms",
+    "backend": "sqlite",
+    "suite": "all",
+    "discovered": 1279,
+    "run": 1279,
+    "passed": 657,
+    "skipped": 622,
+    "errors": 0,
+    "failures": 0,
+    "elapsed_seconds": 1157.172,
+    "payment_provider_connected": false
+  },
+  "full_run_precedes_final_scheduler_extraction_and_ui_refinements": true,
+  "targeted_after_full_run": {
+    "planning_contracts_http_export": 9,
+    "scheduler_edges_and_partial_access": 3,
+    "node_ui": 9,
+    "architecture_handoff": 8
+  },
+  "browser_verified": [
+    "min/max 2 to 5 created one replenishment of 3",
+    "partial order: original plan 10000, reserved 310, unprovided 9690",
+    "rate terms form preserved draft during background refresh",
+    "old service charge 60 unchanged; new charge 30 with contract version",
+    "native month input keeps selected 2026-11 in queued export payload",
+    "downloaded billing_summary.xlsx: 2 rows, Russian headers, exact 88.75 total, period metadata 2026-11, zero formulas",
+    "independent planning worker ran scheduled rule; existing incoming capacity prevented duplicate replenishment; test automation disabled after proof"
+  ],
+  "scope_notes": [
+    "sequential batches on one unchanged order",
+    "min/max quantity is per address; future capacity held",
+    "rate bands apply to quantity of one operation, not monthly accumulation",
+    "SQLite exact Decimal sums for summary exports"
+  ],
+  "remaining": [
+    "advanced strategies, waves and calendar schedules",
+    "special warehouse exceptions and parallel supply batches",
+    "cumulative/composite/minimum contract pricing and specialized analytics",
+    "PostgreSQL, hardware, load, operations and shift pilot"
+  ]
+}

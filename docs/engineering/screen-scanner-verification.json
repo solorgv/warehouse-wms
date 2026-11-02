@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-02",
+  "scope": "Role-based navigation and browser scanner input; existing server commands unchanged",
+  "scanner_logic_tests": {"passed": 6, "failed": 0},
+  "existing_sqlite_tsd_and_receipt_start_tests": {"passed": 35, "failed": 0},
+  "architecture_and_source_handoff_tests": {"passed": 8, "failed": 0},
+  "checks": {"architecture": true, "frontend_imports": true, "ruff": true, "format": true, "typescript": true, "production_build": true, "scenario_guide_scope": true},
+  "browser": {
+    "isolated_synthetic_database": true,
+    "receiver_supplies_menu_and_shortcuts": true,
+    "receipt_product_and_location_simulation": true,
+    "receipt_committed_and_survives_reload": true,
+    "session_device_persisted_as_browser_simulator": true,
+    "administrator_grouped_menu_and_search": true
+  },
+  "preserved": {"requirements": 299, "acceptance_scenarios": 123, "manual_checks": 65, "roles": 17, "live_receipts": 584, "original_demo_receipts": 500},
+  "payment_runtime": "disabled",
+  "not_claimed": ["full functional regression", "PostgreSQL regression for this revision", "physical device compatibility", "industrial acceptance", "target throughput"]
+}

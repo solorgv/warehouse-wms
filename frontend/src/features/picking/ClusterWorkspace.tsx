@@ -2,6 +2,8 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Row, num } from '../../shared/lib/model';
 import JsBarcode from 'jsbarcode';
 import PickIncidents from './PickIncidents';
+import ScanSimulator from '../devices/ScanSimulator';
+import { clusterCodes } from '../devices/scanSimulation';
 import '../../styles/cluster.css';
 type Props = {
   data: Row;
@@ -674,6 +676,12 @@ export default function ClusterWorkspace({
                             value={form.barcode || ''}
                             onChange={(e) => field('barcode', e.target.value)}
                             required
+                          />
+                          <ScanSimulator
+                            label="Шаг отбора на тележке"
+                            choices={clusterCodes(cur)}
+                            disabled={busy || !!pending}
+                            onScan={(code) => field('barcode', code)}
                           />
                         </label>
                         {cur.step === 'verify_empty_slots' && (

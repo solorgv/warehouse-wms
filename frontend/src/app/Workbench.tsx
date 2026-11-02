@@ -18,6 +18,7 @@ import '../styles/workspaces.css';
 import StaffPerformance from '../features/workforce/StaffPerformance';
 type Props = {
   data: Row;
+  sections: { id: string; label: string }[];
   request: (path: string, body?: Row) => Promise<any>;
   onChanged: () => void | Promise<void>;
   navigate: (page: string) => void;
@@ -29,7 +30,14 @@ const states: Record<string, string> = {
   waiting: 'Ожидание',
   closed: 'Смена завершена',
 };
-export default function Workbench({ data, request, onChanged, navigate, onDocument }: Props) {
+export default function Workbench({
+  data,
+  sections,
+  request,
+  onChanged,
+  navigate,
+  onDocument,
+}: Props) {
   const initialQueue = useRef(false);
   const [insights, setInsights] = useState(false),
     [view, setView] = useState<Row | null>(null),
@@ -120,6 +128,36 @@ export default function Workbench({ data, request, onChanged, navigate, onDocume
           Обновить очередь
         </button>
       </section>
+      <div className="work-shortcuts" aria-label="Быстрый переход к моей работе">
+        {sections
+          .filter((section) =>
+            [
+              'receipts',
+              'tasks',
+              'clusters',
+              'packing',
+              'handover',
+              'quality',
+              'inventory',
+              'orders',
+              'returns',
+              'unknown',
+            ].includes(section.id),
+          )
+          .slice(0, 5)
+          .map((section) => (
+            <button key={section.id} onClick={() => navigate(section.id)}>
+              <b>{section.label}</b>
+              <ArrowRight size={18} />
+            </button>
+          ))}
+        {data.permissions.includes('tsd.use') && (
+          <button onClick={() => navigate('tsd')}>
+            <b>ТСД на экране</b>
+            <ScanLine size={20} />
+          </button>
+        )}
+      </div>
       {op.error && (
         <div className="error" role="alert">
           {op.error}

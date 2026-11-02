@@ -10,6 +10,8 @@ import {
   X,
 } from 'lucide-react';
 import { Row, num, date, quality, stockState } from '../../shared/lib/model';
+import ScanSimulator from '../devices/ScanSimulator';
+import { productCodes } from '../devices/scanSimulation';
 type Props = {
   data: Row;
   owner: string;
@@ -472,6 +474,12 @@ export default function InventoryWorkspace({
                     autoComplete="off"
                     onChange={(e) => setLocationCode(e.target.value)}
                   />
+                  <ScanSimulator
+                    label="Адрес пересчёта"
+                    choices={current.locations.map((l: Row) => ({ code: l.code, label: l.code }))}
+                    disabled={blocked}
+                    onScan={setLocationCode}
+                  />
                 </label>
                 <button className="button primary" disabled={blocked}>
                   <ScanLine size={17} />
@@ -498,6 +506,12 @@ export default function InventoryWorkspace({
                         required
                         autoComplete="off"
                         onChange={(e) => goodsCode(e.target.value)}
+                      />
+                      <ScanSimulator
+                        label="Товар пересчёта"
+                        choices={productCodes(shownProducts)}
+                        disabled={blocked}
+                        onScan={goodsCode}
                       />
                     </label>
                     <label>

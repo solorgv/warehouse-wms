@@ -71,6 +71,9 @@ import StorageExplorer from '../features/storage/StorageExplorer';
 import UnknownWorkspace from '../features/inbound/UnknownWorkspace';
 import AccessManagement from '../features/access/AccessManagement';
 import TsdSessions from '../features/devices/TsdSessions';
+import ScanSimulator, { ScannerContext, ScannerMode } from '../features/devices/ScanSimulator';
+import { productCodes } from '../features/devices/scanSimulation';
+import WorkspaceNavigation from '../shared/navigation/WorkspaceNavigation';
 import InboundWorkspace from '../features/inbound/InboundWorkspace';
 import ReceiptDetails from '../features/inbound/ReceiptDetails';
 import ReceiptForm from '../features/inbound/ReceiptForm';
@@ -434,6 +437,7 @@ function Login({
 }
 
 function App() {
+  const [simulatedScanner, setSimulatedScanner] = useState(true);
   const [clientReturnDecisions, setClientReturnDecisions] = useState(false);
   const [guideContext, setGuideContext] = useState(() =>
     readGuideContext([...nav.map((n) => n[0]), 'tsd']),
@@ -1230,11 +1234,11 @@ function App() {
         {!tsdActive && (
           <div className="tsd-welcome">
             <ScanLine size={36} />
-            <h2>Готовы к работе</h2>
+            <h2>{simulatedScanner ? 'Работайте без физического ТСД' : 'Готовы к работе'}</h2>
             <p>
-              Сканер USB / Bluetooth в режиме клавиатуры.
-              <br />
-              Завершение скана — Enter.
+              {simulatedScanner
+                ? 'Начните с документа или задания ниже. Коды можно выбирать прямо на экране.'
+                : 'Сканер USB / Bluetooth в режиме клавиатуры. Завершение скана — Enter.'}
             </p>
             <span className="online">
               <span className="dot" />{' '}
@@ -1243,6 +1247,7 @@ function App() {
             </span>
           </div>
         )}
+        <ScannerMode simulated={simulatedScanner} onChange={setSimulatedScanner} />
         <TsdSessions
           onActivity={setTsdActive}
           key={data.user.id}
@@ -1276,8 +1281,12 @@ function App() {
                   </button>
                 ))}
             </div>
-            <h3>Мои и свободные задания</h3>
-            {renderTasks()}
+            {visibleNav.some(([id]) => id === 'tasks') && (
+              <>
+                <h3>Мои и свободные задания</h3>
+                {renderTasks()}
+              </>
+            )}
             <div className="notice">
               При потере связи сканы не проводят движения. Восстановите связь и повторите
               незавершённую операцию.
@@ -1739,6 +1748,7 @@ function App() {
             <Workbench
               key={data.user.id}
               data={data}
+              sections={visibleNav.map(([id, label]) => ({ id, label }))}
               request={api}
               onChanged={load}
               navigate={navigate}
@@ -1798,7 +1808,9 @@ function App() {
         return (
           <>
             {renderTsd()}
-            {!tsdActive && <PickIncidents data={data} request={api} onChanged={load} />}
+            {!tsdActive && visibleNav.some(([id]) => ['tasks', 'clusters'].includes(id)) && (
+              <PickIncidents data={data} request={api} onChanged={load} />
+            )}
           </>
         );
       case 'tasks':
@@ -2401,218 +2413,205 @@ function App() {
     );
   }
   return (
-    <div className={'app ' + (page === 'tsd' ? 'handheld' : '')}>
-      <aside className={'sidebar ' + (side ? 'open' : '')}>
-        <button className="brand" onClick={() => navigate(data.work?.home || 'dashboard')}>
-          <span className="brand-icon">
-            <Boxes size={23} />
-          </span>
-          Склад<span>OS</span>
-        </button>
-        <div className="workspace-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
-        <nav>
-          {visibleNav.map(([p, label, Icon], i) => (
-            <React.Fragment key={p}>
-              {i === 9 && <div className="nav-separator" />}
-              <button className={page === p ? 'active' : ''} onClick={() => navigate(p)}>
-                <Icon size={18} />
-                <span>{label}</span>
-                {badgeCount(p) > 0 && <span className="nav-count">{badgeCount(p)}</span>}
-              </button>
-            </React.Fragment>
-          ))}
-        </nav>
-        {can('tsd.use') && (
-          <button
-            className={'tsd-entry ' + (page === 'tsd' ? 'active' : '')}
-            onClick={() => navigate('tsd')}
-          >
-            <ScanLine size={22} />
-            <span>
-              Режим ТСД<small>Сканировать и выполнять</small>
+    <ScannerContext.Provider value={simulatedScanner}>
+      <div className={'app ' + (page === 'tsd' ? 'handheld' : '')}>
+        <aside className={'sidebar ' + (side ? 'open' : '')}>
+          <button className="brand" onClick={() => navigate(data.work?.home || 'dashboard')}>
+            <span className="brand-icon">
+              <Boxes size={23} />
             </span>
-            <ArrowUpRight size={16} />
+            Склад<span>OS</span>
           </button>
-        )}
-        <div className="sidebar-bottom">
-          <span className="dot" /> {data.demo ? 'Демонстрационная база' : 'Локальная база'}
-          <small>СкладOS 1.0</small>
-        </div>
-      </aside>
-      <div className="workspace">
-        <header className="topbar">
-          <button className="icon-button mobile-menu" onClick={() => setSide(!side)}>
-            <Menu />
-          </button>
-          <div className="breadcrumbs">
-            Рабочее пространство <ChevronRight size={14} /> <b>{titles[page]}</b>
+          <div className="workspace-label">{data.roles[data.user.role]}</div>
+          <WorkspaceNavigation
+            key={data.user.id}
+            items={visibleNav}
+            page={page}
+            navigate={navigate}
+            badgeCount={badgeCount}
+            canScan={can('tsd.use')}
+          />
+          <div className="sidebar-bottom">
+            <span className="dot" /> {data.demo ? 'Демонстрационная база' : 'Локальная база'}
+            <small>СкладOS 1.0</small>
           </div>
-          <div className="topbar-right">
-            <span className={'online ' + (!connected ? 'connection-offline' : '')}>
-              <span className="dot" /> {connected ? 'Онлайн' : 'Нет связи'}
-            </span>
-            <button className="user-menu" onClick={() => open('account')}>
-              <span className="avatar">{data.user.name[0]}</span>
-              <span>
-                <b>{data.user.name}</b>
-                <small>{data.roles[data.user.role]}</small>
+        </aside>
+        <div className="workspace">
+          <header className="topbar">
+            <button className="icon-button mobile-menu" onClick={() => setSide(!side)}>
+              <Menu />
+            </button>
+            <div className="breadcrumbs">
+              Рабочее пространство <ChevronRight size={14} /> <b>{titles[page]}</b>
+            </div>
+            <div className="topbar-right">
+              <span className={'online ' + (!connected ? 'connection-offline' : '')}>
+                <span className="dot" /> {connected ? 'Онлайн' : 'Нет связи'}
               </span>
-              <ChevronDown size={15} />
+              <button className="user-menu" onClick={() => open('account')}>
+                <span className="avatar">{data.user.name[0]}</span>
+                <span>
+                  <b>{data.user.name}</b>
+                  <small>{data.roles[data.user.role]}</small>
+                </span>
+                <ChevronDown size={15} />
+              </button>
+            </div>
+          </header>
+          <main>
+            <div className="page-title">
+              <div>
+                <div className="eyebrow">{data.demo ? 'УЧЕБНЫЙ СКЛАД' : 'УПРАВЛЕНИЕ СКЛАДОМ'}</div>
+                <h1>{titles[page]}</h1>
+                <p>{desc[page] || 'Рабочие операции и контроль исполнения'}</p>
+              </div>
+              <div className="title-actions">
+                {can('report.read') && !['dashboard', 'verification'].includes(page) && (
+                  <button className="button" onClick={() => navigate('reports')}>
+                    <Download size={16} /> Экспорт
+                  </button>
+                )}
+                {actionButton()}
+              </div>
+            </div>
+            {!(page === 'tsd' && tsdActive) &&
+              ![
+                'tsd',
+                'verification',
+                'work',
+                'staff',
+                'quality',
+                'policies',
+                'handover',
+                'containers',
+                'unit-inventory',
+              ].includes(page) && (
+                <div className="control-bar">
+                  <label className="global-search">
+                    <Search size={18} />
+                    <input
+                      placeholder="Найти по номеру, товару, партии…"
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                    />
+                    <kbd>Ctrl K</kbd>
+                  </label>
+                  <div className="context-select">
+                    <Boxes size={16} />
+                    <select
+                      aria-label="Владелец"
+                      value={owner}
+                      onChange={(e) => setOwner(e.target.value)}
+                    >
+                      <option value="">Все владельцы</option>
+                      {data.owners.map((o: Row) => (
+                        <option key={o.id} value={o.id}>
+                          {o.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="context-select">
+                    <MapPin size={16} />
+                    <select
+                      aria-label="Склад"
+                      value={warehouse}
+                      onChange={(e) => setWarehouse(e.target.value)}
+                    >
+                      <option value="">Все склады</option>
+                      {data.warehouses.map((w: Row) => (
+                        <option key={w.id} value={w.id}>
+                          {w.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <button className="icon-button" aria-label="Обновить данные" onClick={load}>
+                    <RefreshCw size={17} />
+                  </button>
+                </div>
+              )}
+            {error && <div className="error">{error}</div>}
+            {renderPage()}
+            <footer>
+              <span>
+                <ShieldCheck size={14} /> {data.roles[data.user.role]} · область доступа проверяется
+                сервером
+              </span>
+              <span>
+                Синхронизировано{' '}
+                {new Date(data.device.server_time).toLocaleTimeString('ru-RU', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
+              </span>
+            </footer>
+          </main>
+        </div>
+        {detail && details && (
+          <div
+            className="drawer-overlay"
+            onMouseDown={(e) => e.target === e.currentTarget && setDetail(null)}
+          >
+            <aside className="drawer">{detailContent(details)}</aside>
+          </div>
+        )}
+        {modal?.type === 'receipt' && (
+          <ReceiptForm
+            data={data}
+            initial={modal.initial}
+            request={api}
+            onClose={() => setModal(null)}
+            onSaved={async (id) => {
+              setModal(null);
+              await load();
+              await showDoc({ id });
+            }}
+          />
+        )}
+        {modal && modal.type !== 'receipt' && (
+          <FormDialog
+            modal={modal}
+            data={data}
+            busy={busy}
+            onClose={() => setModal(null)}
+            run={run}
+            logout={async () => {
+              await api('logout', {});
+              setData(null);
+              setBoot({ ...boot, authenticated: false });
+            }}
+          />
+        )}
+        {toast && (
+          <div role="status" className={'toast ' + (toast.ok ? 'success' : 'failure')}>
+            {toast.ok ? <CheckCircle2 size={20} /> : <AlertTriangle size={20} />}
+            <span>{toast.text}</span>
+            <button className="icon-button" onClick={() => setToast(null)}>
+              <X size={16} />
             </button>
           </div>
-        </header>
-        <main>
-          <div className="page-title">
-            <div>
-              <div className="eyebrow">{data.demo ? 'DEMO WORKSPACE' : 'WAREHOUSE MANAGEMENT'}</div>
-              <h1>{titles[page]}</h1>
-              <p>{desc[page] || 'Рабочие операции и контроль исполнения'}</p>
-            </div>
-            <div className="title-actions">
-              {can('report.read') && !['dashboard', 'verification'].includes(page) && (
-                <button className="button" onClick={() => navigate('reports')}>
-                  <Download size={16} /> Экспорт
-                </button>
-              )}
-              {actionButton()}
-            </div>
+        )}
+        {dossier && (
+          <ProductDossier
+            id={dossier.id}
+            item={dossier.item}
+            orderId={dossier.orderId}
+            data={data}
+            request={api}
+            onClose={() => setDossier(null)}
+            onChanged={() => {
+              load();
+            }}
+          />
+        )}
+        {print && (
+          <div className="print-only">
+            <Label {...(print as any)} />
           </div>
-          {!(page === 'tsd' && tsdActive) &&
-            ![
-              'verification',
-              'work',
-              'staff',
-              'quality',
-              'policies',
-              'handover',
-              'containers',
-              'unit-inventory',
-            ].includes(page) && (
-              <div className="control-bar">
-                <label className="global-search">
-                  <Search size={18} />
-                  <input
-                    placeholder="Найти по номеру, товару, партии…"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                  <kbd>Ctrl K</kbd>
-                </label>
-                <div className="context-select">
-                  <Boxes size={16} />
-                  <select
-                    aria-label="Владелец"
-                    value={owner}
-                    onChange={(e) => setOwner(e.target.value)}
-                  >
-                    <option value="">Все владельцы</option>
-                    {data.owners.map((o: Row) => (
-                      <option key={o.id} value={o.id}>
-                        {o.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="context-select">
-                  <MapPin size={16} />
-                  <select
-                    aria-label="Склад"
-                    value={warehouse}
-                    onChange={(e) => setWarehouse(e.target.value)}
-                  >
-                    <option value="">Все склады</option>
-                    {data.warehouses.map((w: Row) => (
-                      <option key={w.id} value={w.id}>
-                        {w.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <button className="icon-button" aria-label="Обновить данные" onClick={load}>
-                  <RefreshCw size={17} />
-                </button>
-              </div>
-            )}
-          {error && <div className="error">{error}</div>}
-          {renderPage()}
-          <footer>
-            <span>
-              <ShieldCheck size={14} /> {data.roles[data.user.role]} · область доступа проверяется
-              сервером
-            </span>
-            <span>
-              Синхронизировано{' '}
-              {new Date(data.device.server_time).toLocaleTimeString('ru-RU', {
-                hour: '2-digit',
-                minute: '2-digit',
-              })}
-            </span>
-          </footer>
-        </main>
+        )}
       </div>
-      {detail && details && (
-        <div
-          className="drawer-overlay"
-          onMouseDown={(e) => e.target === e.currentTarget && setDetail(null)}
-        >
-          <aside className="drawer">{detailContent(details)}</aside>
-        </div>
-      )}
-      {modal?.type === 'receipt' && (
-        <ReceiptForm
-          data={data}
-          initial={modal.initial}
-          request={api}
-          onClose={() => setModal(null)}
-          onSaved={async (id) => {
-            setModal(null);
-            await load();
-            await showDoc({ id });
-          }}
-        />
-      )}
-      {modal && modal.type !== 'receipt' && (
-        <FormDialog
-          modal={modal}
-          data={data}
-          busy={busy}
-          onClose={() => setModal(null)}
-          run={run}
-          logout={async () => {
-            await api('logout', {});
-            setData(null);
-            setBoot({ ...boot, authenticated: false });
-          }}
-        />
-      )}
-      {toast && (
-        <div role="status" className={'toast ' + (toast.ok ? 'success' : 'failure')}>
-          {toast.ok ? <CheckCircle2 size={20} /> : <AlertTriangle size={20} />}
-          <span>{toast.text}</span>
-          <button className="icon-button" onClick={() => setToast(null)}>
-            <X size={16} />
-          </button>
-        </div>
-      )}
-      {dossier && (
-        <ProductDossier
-          id={dossier.id}
-          item={dossier.item}
-          orderId={dossier.orderId}
-          data={data}
-          request={api}
-          onClose={() => setDossier(null)}
-          onChanged={() => {
-            load();
-          }}
-        />
-      )}
-      {print && (
-        <div className="print-only">
-          <Label {...(print as any)} />
-        </div>
-      )}
-    </div>
+    </ScannerContext.Provider>
   );
 }
 
@@ -3567,11 +3566,30 @@ function FormDialog({
                   Штрихкод
                   <input
                     ref={input}
+                    aria-label="Штрихкод задания"
                     value={scan}
                     onChange={(e) => setScan(e.target.value)}
                     autoComplete="off"
                     autoFocus
                     placeholder="Сканер готов · Enter для подтверждения"
+                  />
+                  <ScanSimulator
+                    label="Задание"
+                    disabled={busy}
+                    onScan={setScan}
+                    choices={
+                      phase === 'source'
+                        ? [{ code: src?.code || '', label: src?.code || '' }]
+                        : phase === 'destination'
+                          ? [{ code: dest?.code || '', label: dest?.code || '' }]
+                          : p?.tracking === 'marked'
+                            ? [{ code: stock?.mark_raw || '', label: p.name + ' · маркировка' }]
+                            : stock?.serial
+                              ? [{ code: stock.serial, label: stock.serial }]
+                              : p
+                                ? productCodes([p])
+                                : [{ code: stock?.barcode || '', label: stock?.barcode || '' }]
+                    }
                   />
                 </label>
                 {phase === 'product' && p && (p.unit !== 'шт' || can('task.bulk_confirm')) && (

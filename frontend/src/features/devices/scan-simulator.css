@@ -1,0 +1,61 @@
+.scanner-mode {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #b8d9d2;
+  background: #f0faf6;
+  border-radius: 14px;
+}
+.scanner-mode > svg {
+  flex-shrink: 0;
+  color: #087f68;
+}
+.scanner-mode > div {
+  flex: 1;
+}
+.scanner-mode p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.scan-simulator {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 9px;
+  background: #f0f7fa;
+}
+.scan-simulator-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #3e6570;
+  font-size: 12px;
+}
+.scan-simulator-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.scan-simulator-controls select {
+  min-width: 0;
+  flex: 1;
+  width: 0;
+}
+.scan-simulator-controls .button {
+  flex-shrink: 0;
+  padding: 9px 11px;
+  font-size: 12px;
+}
+@media (max-width: 650px) {
+  .scanner-mode {
+    flex-wrap: wrap;
+  }
+  .scanner-mode > .button {
+    width: 100%;
+  }
+}

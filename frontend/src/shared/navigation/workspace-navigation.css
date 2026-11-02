@@ -1,0 +1,72 @@
+.nav-search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #9faebe;
+  padding: 9px;
+  margin: 0 15px 12px;
+  border: 1px solid #3b4b5e;
+  border-radius: 8px;
+}
+.nav-search input {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  color: #eef6fb;
+  background: transparent;
+  border: 0;
+  outline-offset: 3px;
+}
+.nav-search input::placeholder {
+  color: #acb8c8;
+}
+.sidebar nav .nav-group-toggle {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b9c8d4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nav-group-toggle span:last-child {
+  flex: 0;
+}
+.nav-empty {
+  padding: 8px 14px;
+  color: #c1cbd6;
+}
+.workspace-guide {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 20px;
+  font-size: 13px;
+  text-decoration: none;
+  color: #d6e9ed;
+}
+.workspace-guide:hover {
+  color: white;
+  text-decoration: underline;
+}
+.work-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.work-shortcuts button {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid #dce7e3;
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  color: #19394a;
+}
+.work-shortcuts button:hover {
+  border-color: #087f68;
+  background: #f5fcf9;
+}

@@ -5,6 +5,8 @@ import { Package, Plus, ScanLine, CheckCircle2, RotateCcw, Trash2, Printer } fro
 import PackingInstructions from './PackingInstructions';
 import PackingRulePanel from './PackingRulePanel';
 import { Row, num } from '../../shared/lib/model';
+import ScanSimulator from '../devices/ScanSimulator';
+import { packingCodes } from '../devices/scanSimulation';
 export function PlaceCode({ code }: { code: string }) {
   const ref = useRef<SVGSVGElement>(null);
   useEffect(() => {
@@ -203,6 +205,17 @@ export default function MultiPlacePacking({
             autoComplete="off"
             placeholder="Сканируйте прикреплённый код места"
           />
+          <ScanSimulator
+            label="Короб упаковки"
+            choices={places
+              .filter((p: Row) => p.status !== 'closed')
+              .map((p: Row, i: number) => ({
+                code: p.barcode,
+                label: 'Место ' + (i + 1) + ' · ' + p.barcode,
+              }))}
+            disabled={locked}
+            onScan={setPlaceCode}
+          />
         </label>
         <button className="button" disabled={locked || !placeCode}>
           <ScanLine size={16} /> Выбрать место
@@ -222,6 +235,12 @@ export default function MultiPlacePacking({
                 onChange={(e) => setBarcode(e.target.value)}
                 disabled={locked}
                 autoComplete="off"
+              />
+              <ScanSimulator
+                label="Товар в короб"
+                choices={packingCodes(data, session.document_id)}
+                disabled={locked}
+                onScan={setBarcode}
               />
             </label>
             <label>

@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { FormEvent, useContext, useEffect, useRef, useState } from 'react';
 import {
   ScanLine,
   Package,
@@ -17,6 +17,8 @@ import PackingRulePanel from '../packing/PackingRulePanel';
 import PackingInstructions from '../packing/PackingInstructions';
 import MultiPlacePacking from '../packing/MultiPlacePacking';
 import TsdHandover from './TsdHandover';
+import ScanSimulator, { ScannerContext } from './ScanSimulator';
+import { packingCodes, productCodes, receiptCanScan } from './scanSimulation';
 
 type Props = {
   onActivity?: (active: boolean) => void;
@@ -34,6 +36,7 @@ export default function TsdSessions({
   onDocument,
   onActivity,
 }: Props) {
+  const simulated = useContext(ScannerContext);
   const syncLock = useRef(false);
   const [syncBusy, setSyncBusy] = useState(false);
   const [packingInputs, setPackingInputs] = useState<Row>({});
@@ -73,9 +76,8 @@ export default function TsdSessions({
   const ownerProducts = data.products.filter(
     (p: Row) => p.owner_id === doc?.owner_id && p.active && p.type !== 'service',
   );
-  const products = ownerProducts.filter(
-    (p: Row) =>
-      doc?.kind !== 'receipt' || doc.body.lines?.some((line: Row) => line.product_id === p.id),
+  const products = ownerProducts.filter((p: Row) =>
+    doc?.body.lines?.some((line: Row) => line.product_id === p.id),
   );
   useEffect(() => {
     onActivity?.(!!session && session.status === 'open');
@@ -272,9 +274,7 @@ export default function TsdSessions({
   }
   const change = (key: string, value: any) => setDraft((old: Row) => ({ ...old, [key]: value }));
   const readyDocuments = data.documents.filter((d: Row) =>
-    kind === 'receipt'
-      ? d.kind === 'receipt' && ['expected', 'receiving', 'partial'].includes(d.status)
-      : d.kind === 'order' && d.status === 'picked',
+    kind === 'receipt' ? receiptCanScan(d) : d.kind === 'order' && d.status === 'picked',
   );
   const allowed = can('tsd.use');
   if (!allowed || (!can('receipt.post') && !can('pack.write') && !sessions.length)) return null;
@@ -366,13 +366,20 @@ export default function TsdSessions({
                   kind,
                   document_id: documentId,
                   ...(kind === 'packing' && multi ? { mode: 'multi' } : {}),
-                  device: 'web-tsd-hid',
+                  device: simulated ? 'browser-simulator' : 'web-tsd-hid',
                 })
               }
             >
               <ScanLine size={17} /> Открыть сканирование
             </button>
           </div>
+          {!readyDocuments.length && (
+            <div className="notice">
+              {kind === 'receipt'
+                ? 'Нет поставок, готовых к сканированию. В разделе «Поставки» откройте прибывшую поставку и начните приёмку. План и подтверждение прибытия оформляет сотрудник с соответствующим доступом.'
+                : 'Нет заказов, готовых к упаковке. Сначала завершите отбор заказа.'}
+            </div>
+          )}
           <div className="tsd-session-list">
             {sessions.map((s) => (
               <button
@@ -499,6 +506,15 @@ export default function TsdSessions({
                     Найти товар
                   </button>
                 </div>
+                <ScanSimulator
+                  label="Товар приёмки"
+                  choices={productCodes(products)}
+                  disabled={busy || !!pending || foreign}
+                  onScan={(code) => {
+                    setBarcode(code);
+                    findProduct(code);
+                  }}
+                />
               </label>
               <label className="tsd-wide">
                 Товар
@@ -647,6 +663,14 @@ export default function TsdSessions({
                       value={locationCode}
                       onChange={(e) => setLocationCode(e.target.value)}
                     />
+                    <ScanSimulator
+                      label="Ячейка приёмки"
+                      choices={data.locations
+                        .filter((l: Row) => l.warehouse_id === doc.warehouse_id && l.active !== 0)
+                        .map((l: Row) => ({ code: l.code, label: l.code + ' · ' + l.zone }))}
+                      disabled={busy || !!pending || foreign}
+                      onScan={setLocationCode}
+                    />
                   </label>
                   <button
                     className="button primary tsd-wide"
@@ -670,6 +694,12 @@ export default function TsdSessions({
                   disabled={busy || !!pending || foreign}
                   onChange={(e) => setPackCode(e.target.value)}
                   placeholder="Сканируйте каждую единицу"
+                />
+                <ScanSimulator
+                  label="Товар на упаковке"
+                  choices={packingCodes(data, session.document_id)}
+                  disabled={busy || !!pending || foreign}
+                  onScan={setPackCode}
                 />
               </label>
               <label>
